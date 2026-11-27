@@ -20,137 +20,8 @@
 
   document.title = `${data.couple.first} & ${data.couple.second} | Wedding Invitation`;
 
-  const glassTowerSVG = `
-    <svg class="pour-svg" viewBox="0 0 360 330" aria-hidden="true">
-      <defs>
-        <radialGradient id="candleGlow" cx="50%" cy="55%" r="50%">
-          <stop offset="0%" stop-color="#dfb474" stop-opacity=".30"/>
-          <stop offset="55%" stop-color="#7a2c7e" stop-opacity=".14"/>
-          <stop offset="100%" stop-color="#240c27" stop-opacity="0"/>
-        </radialGradient>
-        <linearGradient id="wineGold" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#faecc9"/>
-          <stop offset="45%" stop-color="#e5bc78"/>
-          <stop offset="100%" stop-color="#b98146"/>
-        </linearGradient>
-        <linearGradient id="pourStream" x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0%" stop-color="#faecc9"/>
-          <stop offset="55%" stop-color="#e5bc78"/>
-          <stop offset="100%" stop-color="#d29c57"/>
-        </linearGradient>
-        <linearGradient id="bottleGlass" x1="0" y1="0" x2="1" y2="1">
-          <stop offset="0%" stop-color="#5d2361"/>
-          <stop offset="55%" stop-color="#2e0f33"/>
-          <stop offset="100%" stop-color="#19071c"/>
-        </linearGradient>
-        <linearGradient id="goldFoil" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#a8773c"/>
-          <stop offset="45%" stop-color="#f2d69b"/>
-          <stop offset="100%" stop-color="#9e6d36"/>
-        </linearGradient>
-        <linearGradient id="glassRim" x1="0" y1="0" x2="1" y2="0">
-          <stop offset="0%" stop-color="#d2a566"/>
-          <stop offset="50%" stop-color="#faecc9"/>
-          <stop offset="100%" stop-color="#c49555"/>
-        </linearGradient>
-        <!-- Clip paths for each glass bowl in the 2-tier coupe pyramid -->
-        <clipPath id="bowlTop">
-          <path d="M142,144 C142,174 160,186 180,186 C200,186 218,174 218,144 Z"/>
-        </clipPath>
-        <clipPath id="bowlLeft">
-          <path d="M100,224 C100,254 118,266 138,266 C158,266 176,254 176,224 Z"/>
-        </clipPath>
-        <clipPath id="bowlRight">
-          <path d="M184,224 C184,254 202,266 222,266 C242,266 260,254 260,224 Z"/>
-        </clipPath>
-      </defs>
-
-      <!-- Warm twilight candlelight glow -->
-      <circle cx="180" cy="185" r="145" fill="url(#candleGlow)"/>
-
-      <!-- Tilted wine bottle pouring from upper right -->
-      <g class="pour-bottle" transform="translate(266 54) rotate(58)">
-        <rect x="-24" y="-56" width="48" height="72" rx="18" fill="url(#bottleGlass)" stroke="#dfb474" stroke-opacity=".55" stroke-width="1.2"/>
-        <path d="M-24,-10 C-24,8 -10,16 -9,30 L-9,52 L9,52 L9,30 C10,16 24,8 24,-10 Z" fill="url(#bottleGlass)" stroke="#dfb474" stroke-opacity=".55" stroke-width="1.2"/>
-        <rect x="-10" y="26" width="20" height="24" rx="2" fill="url(#goldFoil)"/>
-        <rect x="-11" y="49" width="22" height="5" rx="2" fill="#f2d69b"/>
-        <!-- Bottle reflection highlight -->
-        <path d="M-15,-42 L-15,4" stroke="#ffffff" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/>
-        <!-- Label accent -->
-        <rect x="-15" y="-36" width="30" height="22" rx="3" fill="#240c27" stroke="#dfb474" stroke-width="0.9"/>
-        <path d="M-7,-25 L7,-25 M-5,-20 L5,-20" stroke="#f2d69b" stroke-opacity=".75" stroke-width="1"/>
-      </g>
-
-      <!-- Animated pouring stream from bottle mouth to top glass -->
-      <g class="pour-stream-group">
-        <path class="stream-base" d="M222,82 C200,98 184,116 180,148" fill="none" stroke="url(#pourStream)" stroke-width="5.5" stroke-linecap="round"/>
-        <path class="stream-flow" d="M222,82 C200,98 184,116 180,148" fill="none" stroke="#fff9eb" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="10 14"/>
-        <!-- Gentle splash crown at impact -->
-        <path class="splash-arc" d="M169,144 Q175,134 180,145 Q185,134 191,144" fill="none" stroke="#faecc9" stroke-width="1.4" stroke-linecap="round"/>
-        <circle class="splash-drop d1" cx="166" cy="136" r="2" fill="#faecc9"/>
-        <circle class="splash-drop d2" cx="194" cy="135" r="2.2" fill="#faecc9"/>
-        <circle class="splash-drop d3" cx="174" cy="129" r="1.5" fill="#dfb474"/>
-        <circle class="splash-drop d4" cx="187" cy="128" r="1.5" fill="#dfb474"/>
-      </g>
-
-      <!-- Overflow cascading drips from top glass into lower glasses -->
-      <path class="cascade-stream" d="M144,150 C134,174 134,198 136,226" fill="none" stroke="url(#pourStream)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="7 11" opacity=".82"/>
-      <path class="cascade-stream delay" d="M216,150 C226,174 226,198 224,226" fill="none" stroke="url(#pourStream)" stroke-width="2.4" stroke-linecap="round" stroke-dasharray="7 11" opacity=".82"/>
-
-      <!-- Bottom-left glass liquid + crystal outline -->
-      <g clip-path="url(#bowlLeft)">
-        <g class="wine-level" id="wine-left">
-          <rect x="96" y="224" width="84" height="46" fill="url(#wineGold)" opacity=".92"/>
-          <path class="liquid-wave" d="M90,226 Q112,222 138,226 T186,226 L186,236 L90,236 Z" fill="#faecc9" opacity=".65"/>
-        </g>
-        <circle class="svg-bubble b1" cx="126" cy="252" r="1.6" fill="#fff9eb"/>
-        <circle class="svg-bubble b2" cx="146" cy="256" r="1.3" fill="#fff9eb"/>
-      </g>
-      <path d="M100,224 C100,254 118,266 138,266 C158,266 176,254 176,224" fill="none" stroke="#f7e6ef" stroke-opacity=".75" stroke-width="1.6"/>
-      <ellipse cx="138" cy="224" rx="38" ry="5.5" fill="none" stroke="url(#glassRim)" stroke-width="1.5"/>
-      <line x1="138" y1="266" x2="138" y2="298" stroke="#f7e6ef" stroke-opacity=".7" stroke-width="2"/>
-      <ellipse cx="138" cy="300" rx="22" ry="4" fill="none" stroke="url(#glassRim)" stroke-width="1.4"/>
-
-      <!-- Bottom-right glass liquid + crystal outline -->
-      <g clip-path="url(#bowlRight)">
-        <g class="wine-level" id="wine-right">
-          <rect x="180" y="224" width="84" height="46" fill="url(#wineGold)" opacity=".92"/>
-          <path class="liquid-wave" d="M174,226 Q196,222 222,226 T270,226 L270,236 L174,236 Z" fill="#faecc9" opacity=".65"/>
-        </g>
-        <circle class="svg-bubble b2" cx="214" cy="254" r="1.5" fill="#fff9eb"/>
-        <circle class="svg-bubble b3" cx="234" cy="250" r="1.8" fill="#fff9eb"/>
-      </g>
-      <path d="M184,224 C184,254 202,266 222,266 C242,266 260,254 260,224" fill="none" stroke="#f7e6ef" stroke-opacity=".75" stroke-width="1.6"/>
-      <ellipse cx="222" cy="224" rx="38" ry="5.5" fill="none" stroke="url(#glassRim)" stroke-width="1.5"/>
-      <line x1="222" y1="266" x2="222" y2="298" stroke="#f7e6ef" stroke-opacity=".7" stroke-width="2"/>
-      <ellipse cx="222" cy="300" rx="22" ry="4" fill="none" stroke="url(#glassRim)" stroke-width="1.4"/>
-
-      <!-- Top center glass liquid + crystal outline -->
-      <g clip-path="url(#bowlTop)">
-        <g class="wine-level" id="wine-top">
-          <rect x="138" y="144" width="84" height="46" fill="url(#wineGold)" opacity=".95"/>
-          <path class="liquid-wave" d="M132,146 Q156,142 180,146 T228,146 L228,156 L132,156 Z" fill="#fff4d6" opacity=".75"/>
-        </g>
-        <circle class="svg-bubble b1" cx="168" cy="172" r="1.7" fill="#fff9eb"/>
-        <circle class="svg-bubble b3" cx="190" cy="176" r="1.4" fill="#fff9eb"/>
-      </g>
-      <path d="M142,144 C142,174 160,186 180,186 C200,186 218,174 218,144" fill="none" stroke="#f7e6ef" stroke-opacity=".85" stroke-width="1.7"/>
-      <ellipse cx="180" cy="144" rx="38" ry="5.5" fill="none" stroke="url(#glassRim)" stroke-width="1.6"/>
-      <line x1="180" y1="186" x2="180" y2="217" stroke="#f7e6ef" stroke-opacity=".75" stroke-width="2"/>
-      <ellipse cx="180" cy="219" rx="22" ry="4" fill="none" stroke="url(#glassRim)" stroke-width="1.5"/>
-
-      <!-- Pearl accents & twilight blossoms at the base -->
-      <g fill="#f6ecf0" stroke="#c49555" stroke-width=".6" opacity=".9">
-        <circle cx="102" cy="302" r="3.5"/>
-        <circle cx="110" cy="305" r="2.8"/>
-        <circle cx="174" cy="306" r="3.2"/>
-        <circle cx="184" cy="304" r="3.8"/>
-        <circle cx="252" cy="304" r="3.2"/>
-        <circle cx="260" cy="300" r="2.6"/>
-      </g>
-    </svg>`;
-
   document.querySelector('#app').innerHTML = `
+    <canvas id="fx" aria-hidden="true"></canvas>
     <div class="entrance" id="entrance">
       <img class="envelope" src="${data.media.openingPoster ? text(safeURL(data.media.openingPoster)) : asset('envelope-first.webp')}" alt="${text(theme.name)} floral embossed envelope with a wax seal" fetchpriority="high">
       <img class="envelope envelope-end" id="envelope-end" data-src="${asset('envelope-last.webp')}" alt="" hidden>
@@ -171,28 +42,30 @@
         <h2 class="script reveal">${text(data.couple.subtitle)}</h2><div class="rule" aria-hidden="true"></div>
         <p class="reveal">${text(data.wedding.salutation)}</p><p class="invitation-note reveal">${text(data.wedding.invitationNote)}</p>
       </section>
-      <section class="paper-section countdown-section torn" aria-labelledby="countdown-title">
-        <p class="countdown-kicker">Counting down</p>
-        <h2 class="script" id="countdown-title">to Cheers</h2>
-        <div class="pour-stage" id="pour-stage" role="button" tabindex="0" aria-label="Raise a glass to celebrate">
-          ${glassTowerSVG}
-          <div class="pour-shine" aria-hidden="true"></div>
-          <div class="cheers-pop" id="cheers-pop" aria-hidden="true">Cheers!</div>
+      <section class="paper-section countdown-section torn" id="countdown-section" aria-labelledby="countdown-title">
+        <div class="pearl-fcard">
+          <h2 class="pearl-h2 reveal">COUNTING DOWN</h2>
+          <div class="h-script reveal" id="countdown-title">to Cheers</div>
+          <div class="tower-wrap reveal" id="tower" role="button" tabindex="0" aria-label="Raise a glass">
+            <img src="./assets/tower.webp" alt="Champagne tower with pearls and flowers">
+            <div class="shine" aria-hidden="true"></div>
+            <div class="cheers" id="cheers" aria-hidden="true">Cheers!</div>
+          </div>
+          <div class="tower-hint">TAP TO RAISE A GLASS</div>
+          <div class="toasts" id="toast-count" aria-live="polite"></div>
+          <div class="flip" id="countdown" role="timer" aria-label="Time until the wedding">
+            <div class="tile"><div class="face"><div class="num" data-count="days">0</div></div><div class="u">DAYS</div></div>
+            <div class="tile"><div class="face"><div class="num" data-count="hours">00</div></div><div class="u">HOURS</div></div>
+            <div class="tile"><div class="face"><div class="num" data-count="minutes">00</div></div><div class="u">MINS</div></div>
+            <div class="tile"><div class="face"><div class="num" data-count="seconds">00</div></div><div class="u">SECS</div></div>
+          </div>
+          <div class="meter" id="pour-meter">
+            <div class="bar"><div class="fill" id="pour-fill"></div></div>
+            <div class="lbl"><span>SAVE THE DATE</span><b id="pour-pct">0% POURED</b><span>I DO</span></div>
+          </div>
+          <div class="fact"><p id="countdown-fact"></p></div>
+          <p class="countdown-note" id="countdown-note">${text(data.wedding.longDate)}</p>
         </div>
-        <p class="pour-hint">Tap to raise a glass</p>
-        <p class="pour-toasts" id="toast-count" aria-live="polite"></p>
-        <div class="countdown flip-countdown" id="countdown" role="timer" aria-label="Time until the wedding">
-          <div class="flip-tile"><div class="flip-face"><strong data-count="days">00</strong></div><span>Days</span></div>
-          <div class="flip-tile"><div class="flip-face"><strong data-count="hours">00</strong></div><span>Hours</span></div>
-          <div class="flip-tile"><div class="flip-face"><strong data-count="minutes">00</strong></div><span>Mins</span></div>
-          <div class="flip-tile"><div class="flip-face"><strong data-count="seconds">00</strong></div><span>Secs</span></div>
-        </div>
-        <div class="pour-meter" id="pour-meter">
-          <div class="pour-bar"><div class="pour-fill" id="pour-fill"></div></div>
-          <div class="pour-labels"><span>Save the Date</span><b id="pour-pct">0% Poured</b><span>I Do</span></div>
-        </div>
-        <p class="pour-fact" id="countdown-fact"></p>
-        <p class="countdown-note" id="countdown-note">${text(data.wedding.longDate)}</p>
       </section>
       <section class="paper-section floral schedule-section" aria-labelledby="schedule-title"><h2 class="script reveal" id="schedule-title">Every lovely moment</h2><ol class="timeline">${data.schedule.map(event => `<li class="reveal"><time>${text(event.time)}</time><span class="event-marker" aria-hidden="true"></span><span class="event-name">${text(event.title)}</span></li>`).join('')}</ol><p class="schedule-note">${text(data.wedding.scheduleNote)}</p></section>
       <section class="paper-section venue-section torn" aria-labelledby="venue-title"><h2 class="script reveal" id="venue-title">Where we celebrate</h2><img class="venue-scene reveal" src="${asset('hero-first.webp')}" alt="" loading="lazy"><p class="venue-caption">${text(data.venue.sceneCaption)}</p><div class="location-frame reveal"><h3 class="venue-name">${text(data.venue.name)}</h3><div class="rule" aria-hidden="true"></div><address class="venue-address">${text(data.venue.address)}</address><p>${text(data.venue.timeLabel)}</p><div class="actions"><a class="action" id="maps" target="_blank" rel="noopener noreferrer">Open in maps</a><button class="action secondary" id="calendar">Add to calendar</button></div></div><p class="travel-note">${text(data.venue.note)}</p></section>
@@ -306,23 +179,72 @@
   $('motion').addEventListener('click', () => { if (reduced.matches) return; motionPaused = !motionPaused; syncMotion(); });
   reduced.addEventListener('change', event => { motionPaused = event.matches; if (event.matches && opened) finishOpening(); syncMotion(); });
 
-  /* --- Wine glass pouring countdown & interactive toast --- */
-  const prevDigits = {};
-  const setWineLevel = pct => {
-    const clamped = Math.max(0, Math.min(1, pct));
-    // Keep at least 26% visual wine inside the bowls while filling up to 100%.
-    const visualFill = 0.26 + 0.74 * clamped;
-    const dropPx = (1 - visualFill) * 32;
-    ['wine-top', 'wine-left', 'wine-right'].forEach((id, idx) => {
-      const el = $(id);
-      if (el) el.style.transform = `translateY(${(dropPx + idx * 1.5).toFixed(1)}px)`;
+  /* --- Celebratory pearls & sparkles canvas for "Tap to raise a glass" --- */
+  const fx = (() => {
+    const cv = $('fx');
+    if (!cv || !cv.getContext) return { burst() { }, rain() { } };
+    const ctx = cv.getContext('2d');
+    const cols = ['#ebdbc7', '#e2c7ab', '#e1c3b1', '#f7f0ea', '#c4a693', '#d9b77a', '#b8955f', '#f2dcd2'];
+    let particles = [], running = false, dpr = 1;
+    const resize = () => { dpr = Math.min(window.devicePixelRatio || 1, 2); cv.width = window.innerWidth * dpr; cv.height = window.innerHeight * dpr; };
+    resize();
+    window.addEventListener('resize', resize, { passive: true });
+    const rnd = (a, b) => a + Math.random() * (b - a);
+    const add = p => { particles.push(p); if (!running) { running = true; requestAnimationFrame(loop); } };
+    const make = (x, y, vx, vy, kind, g) => ({
+      x, y, vx, vy, kind: kind || ['pearl', 'petal', 'paper'][Math.random() * 3 | 0],
+      g: g ?? .14, c: cols[Math.random() * cols.length | 0], s: kind === 'pearl' ? rnd(3, 6) : rnd(5, 9),
+      r: rnd(0, 6.28), vr: rnd(-.15, .15), sw: rnd(0, 6.28), life: 0, max: rnd(180, 290)
     });
-    const fillEl = $('pour-fill');
-    const pctEl = $('pour-pct');
-    if (fillEl) fillEl.style.width = `${(clamped * 100).toFixed(1)}%`;
-    if (pctEl) pctEl.textContent = `${Math.round(clamped * 100)}% Poured`;
-  };
+    const burst = (x, y, n = 40, kinds) => {
+      for (let i = 0; i < n; i++) {
+        const a = rnd(0, 6.28), sp = rnd(3, 10);
+        add(make(x, y, Math.cos(a) * sp, Math.sin(a) * sp - 4, kinds && kinds[Math.random() * kinds.length | 0]));
+      }
+    };
+    const rain = (n = 110, kinds) => {
+      for (let i = 0; i < n; i++) {
+        add(make(rnd(0, window.innerWidth), rnd(-window.innerHeight * .6, -10), rnd(-1, 1), rnd(1, 3), kinds && kinds[Math.random() * kinds.length | 0], .04));
+      }
+    };
+    function loop() {
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      ctx.clearRect(0, 0, window.innerWidth, window.innerHeight);
+      particles = particles.filter(p => p.life < p.max + 200 && p.y < window.innerHeight + 30);
+      for (const p of particles) {
+        p.life++;
+        p.vy = Math.min(p.vy + p.g, p.kind === 'petal' ? 1.6 : 4.2);
+        p.vx *= .985;
+        p.x += p.vx + Math.sin(p.sw += .04) * (p.kind === 'pearl' ? .2 : .8);
+        p.y += p.vy;
+        p.r += p.vr;
+        const alpha = Math.min(1, Math.max(0, (p.max + 200 - p.life) / 60));
+        ctx.save(); ctx.globalAlpha = alpha; ctx.translate(p.x, p.y); ctx.rotate(p.r);
+        if (p.kind === 'pearl') {
+          const g = ctx.createRadialGradient(-p.s * .35, -p.s * .35, p.s * .1, 0, 0, p.s);
+          g.addColorStop(0, '#fff'); g.addColorStop(.5, p.c); g.addColorStop(1, '#bfa48d');
+          ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, p.s, 0, 7); ctx.fill();
+        } else if (p.kind === 'petal') {
+          ctx.scale(1, Math.abs(Math.cos(p.sw)) * .6 + .4);
+          ctx.fillStyle = p.c; ctx.beginPath(); ctx.ellipse(0, 0, p.s, p.s * .55, 0, 0, 7); ctx.fill();
+        } else if (p.kind === 'spark') {
+          ctx.fillStyle = '#e9c98a'; ctx.globalCompositeOperation = 'lighter';
+          ctx.beginPath();
+          for (let k = 0; k < 4; k++) { ctx.rotate(Math.PI / 2); ctx.moveTo(0, 0); ctx.lineTo(p.s * .25, p.s * .25); ctx.lineTo(0, p.s * 1.2); }
+          ctx.fill();
+        } else {
+          ctx.scale(1, Math.cos(p.sw * 2)); ctx.fillStyle = p.c; ctx.fillRect(-p.s * .8, -p.s * .35, p.s * 1.6, p.s * .7);
+        }
+        ctx.restore();
+      }
+      if (particles.length) requestAnimationFrame(loop);
+      else { running = false; ctx.clearRect(0, 0, window.innerWidth, window.innerHeight); }
+    }
+    return { burst, rain };
+  })();
 
+  /* --- Pearl champagne tower countdown & interactive toast --- */
+  const prevDigits = {};
   function tick() {
     if (!validDate) { $('countdown').hidden = true; $('pour-meter').hidden = true; $('countdown-note').textContent = data.wedding.longDate; return; }
     const now = Date.now();
@@ -337,14 +259,16 @@
         prevDigits[key] = formatted;
         el.textContent = formatted;
         if (!reduced.matches && !motionPaused) {
-          el.classList.remove('flip-in'); void el.offsetWidth; el.classList.add('flip-in');
+          el.classList.remove('flipin'); void el.offsetWidth; el.classList.add('flipin');
           const face = el.parentElement;
-          if (face) { face.classList.remove('tile-pulse'); void face.offsetWidth; face.classList.add('tile-pulse'); }
+          if (face) { face.classList.remove('tp'); void face.offsetWidth; face.classList.add('tp'); }
         }
       }
     }
-    const pct = validStart ? (now - startDate.getTime()) / (date.getTime() - startDate.getTime()) : 1;
-    setWineLevel(remaining === 0 ? 1 : pct);
+    const pct = remaining === 0 ? 1 : (validStart ? Math.max(0, Math.min(1, (now - startDate.getTime()) / (date.getTime() - startDate.getTime()))) : 1);
+    const fillEl = $('pour-fill'), pctEl = $('pour-pct');
+    if (fillEl) fillEl.style.width = `${(pct * 100).toFixed(1)}%`;
+    if (pctEl) pctEl.textContent = `${Math.round(pct * 100)}% POURED`;
     if (!remaining) {
       $('countdown-title').textContent = 'Our celebration has begun';
       $('countdown-note').textContent = 'Thank you for being part of our story.';
@@ -355,8 +279,9 @@
 
   const facts = [
     d => `Only <b>${Math.floor(d / 864e5).toLocaleString()}</b> more sleeps`,
-    d => `Just <b>${Math.max(1, Math.floor(d / 6048e5)).toLocaleString()}</b> weekends away`,
+    d => `That's just <b>${Math.max(1, Math.floor(d / 6048e5)).toLocaleString()}</b> weekends away`,
     d => `About <b>${Math.round(d / 1e3 * 1.2).toLocaleString()}</b> heartbeats to go`,
+    d => `Roughly <b>${(Math.floor(d / 864e5) * 3).toLocaleString()}</b> cups of tea from now`,
     d => `<b>${Math.floor(d / 6e4).toLocaleString()}</b> minutes until we say “I do”`
   ];
   let factIdx = 0;
@@ -369,49 +294,50 @@
     setTimeout(() => {
       el.innerHTML = facts[factIdx++ % facts.length](rem);
       el.classList.remove('out');
-    }, reduced.matches ? 0 : 350);
+    }, reduced.matches ? 0 : 450);
   }
   updateFact();
-  setInterval(updateFact, 4000);
+  setInterval(updateFact, 3800);
 
-  const pourStage = $('pour-stage');
+  const tower = $('tower');
   let raised = 0;
   try { raised = parseInt(localStorage.getItem('ls-cheers') || '0', 10) || 0; } catch { raised = 0; }
   const renderToasts = () => {
     const el = $('toast-count');
-    if (el) el.textContent = raised ? `${raised} ${raised === 1 ? 'glass' : 'glasses'} raised` : '';
+    if (el) el.textContent = raised ? `${raised} ${raised === 1 ? 'GLASS' : 'GLASSES'} RAISED` : '';
   };
   renderToasts();
 
   function spawnBubbles(count) {
-    if (!pourStage || reduced.matches || motionPaused) return;
-    for (let i = 0; i < count; i++) {
+    if (!tower || reduced.matches || motionPaused) return;
+    for (let k = 0; k < count; k++) {
       const b = document.createElement('span');
-      b.className = 'pour-bubble';
-      const size = 4 + Math.random() * 8;
-      const x = 35 + Math.random() * 30;
-      const y = 38 + Math.random() * 14;
-      b.style.cssText = `width:${size}px;height:${size}px;left:${x}%;top:${y}%;--dx:${Math.random() * 68 - 34}px;--dy:${-55 - Math.random() * 85}px;--t:${1.2 + Math.random() * 1.3}s;animation-delay:${Math.random() * .3}s`;
-      pourStage.appendChild(b);
-      setTimeout(() => b.remove(), 3000);
+      b.className = 'bubble';
+      const s = 4 + Math.random() * 9, x = 38 + Math.random() * 24, y = 30 + Math.random() * 8;
+      b.style.cssText = `width:${s}px;height:${s}px;left:${x}%;top:${y}%;--dx:${Math.random() * 60 - 30}px;--dy:${-60 - Math.random() * 90}px;--t:${1.4 + Math.random() * 1.4}s;animation-delay:${Math.random() * .4}s`;
+      tower.appendChild(b);
+      setTimeout(() => b.remove(), 3400);
     }
   }
-  setInterval(() => { if (!document.hidden && opened) spawnBubbles(2); }, 1100);
+  setInterval(() => { if (!document.hidden && opened) spawnBubbles(2); }, 900);
 
   function raiseGlass() {
     raised++;
     try { localStorage.setItem('ls-cheers', String(raised)); } catch { }
     renderToasts();
     if (!reduced.matches && !motionPaused) {
-      pourStage.classList.remove('clink'); void pourStage.offsetWidth; pourStage.classList.add('clink');
-      const pop = $('cheers-pop');
-      if (pop) { pop.classList.remove('on'); void pop.offsetWidth; pop.classList.add('on'); }
-      spawnBubbles(18);
+      tower.classList.remove('clink'); void tower.offsetWidth; tower.classList.add('clink');
+      const c = $('cheers');
+      if (c) { c.classList.remove('on'); void c.offsetWidth; c.classList.add('on'); }
+      spawnBubbles(26);
+      const r = tower.getBoundingClientRect();
+      fx.burst(r.left + r.width * .48, r.top + r.height * .32, 40, ['pearl', 'pearl', 'spark']);
+      if (raised % 5 === 0) fx.rain(120, ['pearl', 'petal', 'paper']);
     }
   }
-  if (pourStage) {
-    pourStage.addEventListener('click', raiseGlass);
-    pourStage.addEventListener('keydown', e => {
+  if (tower) {
+    tower.addEventListener('click', raiseGlass);
+    tower.addEventListener('keydown', e => {
       if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); raiseGlass(); }
     });
   }
