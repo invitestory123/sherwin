@@ -23,10 +23,41 @@
   document.querySelector('#app').innerHTML = `
     <canvas id="fx" aria-hidden="true"></canvas>
     <div class="entrance" id="entrance">
-      <img class="envelope" src="${data.media.openingPoster ? text(safeURL(data.media.openingPoster)) : asset('envelope-first.webp')}" alt="${text(theme.name)} floral embossed envelope with a wax seal" fetchpriority="high">
-      <img class="envelope envelope-end" id="envelope-end" data-src="${asset('envelope-last.webp')}" alt="" hidden>
-      <button class="open-invitation" id="open" aria-label="Open the wedding invitation"><span class="open-caption">Open your invitation<small>${text(data.couple.first)} &amp; ${text(data.couple.second)}</small></span></button>
-      <video class="opening-video" id="opening-video" muted playsinline preload="none" hidden></video>
+      <div class="env-stage">
+        <p class="env-kicker">You have received a letter from</p>
+        <p class="env-couple"><span>${text(data.couple.first)}</span><i>&amp;</i><span>${text(data.couple.second)}</span></p>
+        <button class="petal-envelope" id="open" aria-label="Open the wedding invitation">
+          <span class="env-card-peek" aria-hidden="true">
+            <small>23 · 12 · 2026 · Goa</small>
+            <strong>${text(data.couple.first.split(' ')[0])} &amp; ${text(data.couple.second.split(' ')[0])}</strong>
+            <em>Quinta de Valadares</em>
+          </span>
+          <span class="env-back" aria-hidden="true"></span>
+          <span class="env-lining" aria-hidden="true"></span>
+          <span class="env-flap env-flap-left" aria-hidden="true"></span>
+          <span class="env-flap env-flap-right" aria-hidden="true"></span>
+          <span class="env-flap env-flap-bottom" aria-hidden="true"></span>
+          <span class="env-flap env-flap-top" aria-hidden="true">
+            <span class="env-click-note">Click to open</span>
+          </span>
+          <span class="wax-seal" id="wax-seal" aria-hidden="true">
+            <svg viewBox="0 0 100 100" aria-hidden="true">
+              <defs>
+                <radialGradient id="plumWax" cx="38%" cy="32%" r="68%">
+                  <stop offset="0%" stop-color="#6b286f"/>
+                  <stop offset="55%" stop-color="#3e1542"/>
+                  <stop offset="100%" stop-color="#220926"/>
+                </radialGradient>
+              </defs>
+              <path d="M50,4 C60,3 69,8 77,13 C86,18 93,26 95,36 C97,46 95,57 92,66 C88,76 81,86 71,91 C61,96 49,97 38,94 C27,91 17,85 11,75 C5,65 4,53 6,41 C8,30 13,19 23,13 C32,7 41,5 50,4 Z" fill="url(#plumWax)" stroke="#dfb474" stroke-opacity=".45" stroke-width="1.2"/>
+              <circle cx="50" cy="50" r="33" fill="none" stroke="#dfb474" stroke-opacity=".55" stroke-width="1"/>
+              <circle cx="50" cy="50" r="29" fill="none" stroke="#dfb474" stroke-opacity=".28" stroke-width=".7"/>
+            </svg>
+            <span class="seal-monogram">L<em>&amp;</em>S</span>
+          </span>
+        </button>
+        <p class="env-subhint">Tap the wax seal to open your invitation</p>
+      </div>
       <button class="skip-opening" id="skip" hidden>Skip opening</button>
     </div>
     <main class="invitation" id="invitation" inert>
@@ -105,9 +136,9 @@
 
   const $ = id => document.getElementById(id);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const hero = $('hero-video'), opening = $('opening-video'), audio = $('audio');
+  const hero = $('hero-video'), audio = $('audio');
   let musicAttempted = false;
-  let opened = false, openingTimer, fadeTimer, statusTimer, observersStarted = false;
+  let opened = false, openingTimer, unsealTimer, cardTimer, fadeTimer, statusTimer, observersStarted = false;
   let motionPaused = reduced.matches;
   const ambience = window.initInvitationMotion({ theme: data.theme, reduced });
   function syncMotion() {
@@ -123,7 +154,6 @@
   }
   const notify = message => { $('status').textContent = message; $('status').hidden = false; clearTimeout(statusTimer); statusTimer = setTimeout(() => $('status').hidden = true, 4500); };
   const source = name => data.media[name] ? safeURL(data.media[name]) : '';
-  if (source('openingVideo')) { opening.src = source('openingVideo'); opening.poster = source('openingPoster') || asset('envelope-first.webp'); opening.preload = 'auto'; }
   if (source('heroVideo')) { hero.src = source('heroVideo'); hero.poster = source('heroPoster') || asset('hero-first.webp'); }
   if (source('music')) { audio.src = source('music'); audio.volume = 0.35; }
   audio.addEventListener('error', () => { $('music').textContent = 'Play music'; $('music').setAttribute('aria-pressed', 'false'); if (opened) notify('Music could not be loaded. You can still enjoy the invitation.'); });
@@ -143,7 +173,7 @@
   }
   function finishOpening() {
     if ($('entrance').classList.contains('leaving') || $('entrance').hidden) return;
-    clearTimeout(openingTimer);
+    clearTimeout(openingTimer); clearTimeout(unsealTimer); clearTimeout(cardTimer);
     $('entrance').classList.add('leaving');
     $('invitation').inert = false;
     document.body.classList.remove('locked');
@@ -152,29 +182,38 @@
     $('music').hidden = !source('music');
     beginObservers();
     $('names').focus({ preventScroll: true });
-    fadeTimer = setTimeout(() => { $('entrance').hidden = true; opening.pause(); }, reduced.matches ? 0 : 900);
+    fadeTimer = setTimeout(() => { $('entrance').hidden = true; }, reduced.matches ? 0 : 900);
   }
-  async function openInvitation() {
+  function openInvitation() {
     if (opened) return; opened = true; $('open').disabled = true;
     if (source('heroVideo') && !reduced.matches) { hero.preload = 'auto'; hero.load(); }
     if (source('music')) {
       $('media-controls').hidden = false; $('music').hidden = false;
       if (!musicAttempted) { musicAttempted = true; audio.play().then(() => { $('music').textContent = 'Pause music'; $('music').setAttribute('aria-pressed', 'true'); }).catch(() => { }); }
     }
-    if (source('openingVideo') && !reduced.matches) {
-      $('skip').hidden = false; $('skip').focus(); opening.hidden = false;
-      openingTimer = setTimeout(finishOpening, 20000);
-      try { await opening.play(); } catch { finishOpening(); }
-    } else if (reduced.matches) { finishOpening(); }
-    else { const end = $('envelope-end'); end.src = end.dataset.src; end.hidden = false; $('entrance').classList.add('opening'); openingTimer = setTimeout(finishOpening, 1800); }
+    if (reduced.matches) { finishOpening(); return; }
+    $('skip').hidden = false;
+    $('entrance').classList.add('unsealing');
+    const sealRect = $('wax-seal')?.getBoundingClientRect();
+    if (sealRect) fx.burst(sealRect.left + sealRect.width / 2, sealRect.top + sealRect.height / 2, 28, ['pearl', 'spark']);
+    unsealTimer = setTimeout(() => $('entrance').classList.add('opening'), 420);
+    cardTimer = setTimeout(() => $('entrance').classList.add('card-rising'), 1050);
+    openingTimer = setTimeout(finishOpening, 2350);
   }
   $('open').addEventListener('click', openInvitation);
   $('skip').addEventListener('click', finishOpening);
-  opening.addEventListener('ended', finishOpening);
-  opening.addEventListener('error', () => { if (opened) finishOpening(); });
-  opening.addEventListener('timeupdate', () => { if (Number.isFinite(opening.duration) && opening.currentTime >= opening.duration - .8) finishOpening(); });
   hero.addEventListener('error', () => { hero.hidden = true; });
-  $('reopen').addEventListener('click', () => { clearTimeout(fadeTimer); clearTimeout(openingTimer); window.scrollTo({ top: 0, behavior: 'instant' }); opened = false; ambience.setPaused(true); opening.pause(); opening.currentTime = 0; opening.hidden = true; hero.pause(); hero.currentTime = 0; $('entrance').hidden = false; $('entrance').classList.remove('leaving', 'opening'); $('open').disabled = false; $('skip').hidden = true; $('invitation').inert = true; $('media-controls').hidden = true; document.body.classList.add('locked'); $('open').focus(); });
+  $('reopen').addEventListener('click', () => {
+    clearTimeout(fadeTimer); clearTimeout(openingTimer); clearTimeout(unsealTimer); clearTimeout(cardTimer);
+    window.scrollTo({ top: 0, behavior: 'instant' });
+    opened = false; ambience.setPaused(true);
+    hero.pause(); hero.currentTime = 0;
+    $('entrance').hidden = false;
+    $('entrance').classList.remove('leaving', 'unsealing', 'opening', 'card-rising');
+    $('open').disabled = false; $('skip').hidden = true;
+    $('invitation').inert = true; $('media-controls').hidden = true;
+    document.body.classList.add('locked'); $('open').focus();
+  });
   $('music').addEventListener('click', async () => { if (audio.paused) { try { await audio.play(); $('music').textContent = 'Pause music'; $('music').setAttribute('aria-pressed', 'true'); } catch { notify('Music could not be played. Please try again.'); } } else { audio.pause(); $('music').textContent = 'Play music'; $('music').setAttribute('aria-pressed', 'false'); } });
   $('motion').addEventListener('click', () => { if (reduced.matches) return; motionPaused = !motionPaused; syncMotion(); });
   reduced.addEventListener('change', event => { motionPaused = event.matches; if (event.matches && opened) finishOpening(); syncMotion(); });
