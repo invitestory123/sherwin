@@ -69,7 +69,7 @@
       <circle cx="180" cy="185" r="145" fill="url(#candleGlow)"/>
 
       <!-- Tilted wine bottle pouring from upper right -->
-      <g class="pour-bottle" transform="translate(272 54) rotate(-122)">
+      <g class="pour-bottle" transform="translate(266 54) rotate(58)">
         <rect x="-24" y="-56" width="48" height="72" rx="18" fill="url(#bottleGlass)" stroke="#dfb474" stroke-opacity=".55" stroke-width="1.2"/>
         <path d="M-24,-10 C-24,8 -10,16 -9,30 L-9,52 L9,52 L9,30 C10,16 24,8 24,-10 Z" fill="url(#bottleGlass)" stroke="#dfb474" stroke-opacity=".55" stroke-width="1.2"/>
         <rect x="-10" y="26" width="20" height="24" rx="2" fill="url(#goldFoil)"/>

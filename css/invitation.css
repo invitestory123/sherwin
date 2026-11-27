@@ -139,7 +139,7 @@ body{font-size:20px;line-height:1.65}.names{font-size:clamp(64px,15vw,88px);line
 @keyframes pour-clink{20%{transform:rotate(-2.2deg) scale(1.02)}45%{transform:rotate(2deg) scale(1.03)}72%{transform:rotate(-1deg)}}
 .pour-bottle{transition:transform .4s ease}
 .pour-stage.clink .pour-bottle{animation:bottle-tilt .85s ease}
-@keyframes bottle-tilt{35%{transform:translate(268px,58px) rotate(-128deg)}100%{transform:translate(272px,54px) rotate(-122deg)}}
+@keyframes bottle-tilt{35%{transform:translate(266px,56px) rotate(50deg)}100%{transform:translate(266px,54px) rotate(58deg)}}
 .stream-flow{animation:pour-flow 1.1s linear infinite}
 .cascade-stream{animation:pour-flow 1.35s linear infinite}
 .cascade-stream.delay{animation-delay:-.65s}
