@@ -177,18 +177,18 @@ body{font-size:20px;line-height:1.65}.names{font-size:clamp(64px,15vw,88px);line
 
 .motion-paused .tower-hint,.motion-paused .meter .fill:after{animation:none!important}
 
-/* Couture 3D midnight-plum velvet & champagne-silk envelope opening. */
-.theme-twilight-luxe .entrance{background:#210b24 url(../assets/silk-backdrop.jpg) center/cover no-repeat;color:#f8e8d4}
-.theme-twilight-luxe .entrance:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 48%,rgba(33,11,36,.12) 0%,rgba(26,7,28,.56) 100%)}
+/* Couture 3D diamond-quilted velvet envelope on the soft editorial intro page. */
+.theme-twilight-luxe .entrance{background:radial-gradient(circle at 50% 24%,#fcf6f8 0%,#efe3eb 52%,#d7c1d4 100%);color:var(--ink)}
+.theme-twilight-luxe .entrance:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.45) 0%,transparent 38%,rgba(62,21,66,.08) 68%,rgba(255,255,255,.3) 100%)}
 .env-stage{position:relative;width:min(92vw,440px);padding:24px 12px;text-align:center;display:flex;flex-direction:column;align-items:center}
-.env-kicker{margin:0 0 8px;font-size:13px;letter-spacing:.2em;text-transform:uppercase;color:#f7dfaf;font-weight:600;text-shadow:0 2px 10px rgba(18,4,20,.65)}
-.env-couple{margin:0 0 28px;font:400 clamp(35px,9.2vw,50px)/1.12 "Imperial Script",Parisienne,cursive;color:#fff5e4;text-shadow:0 3px 16px rgba(18,4,20,.72)}
+.env-kicker{margin:0 0 8px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600}
+.env-couple{margin:0 0 28px;font:400 clamp(35px,9.2vw,50px)/1.12 "Imperial Script",Parisienne,cursive;color:var(--accent)}
 .env-couple span{display:inline-block}
-.env-couple i{font:400 20px/1 "Cormorant Garamond",Georgia,serif;font-style:italic;margin:0 10px;color:#dfb474}
+.env-couple i{font:400 20px/1 "Cormorant Garamond",Georgia,serif;font-style:italic;margin:0 10px;opacity:.85}
 
-.petal-envelope{position:relative;width:min(88vw,376px);aspect-ratio:400/294;border:0;padding:0;background:transparent;perspective:1400px;transform-style:preserve-3d;filter:drop-shadow(0 28px 48px rgba(14,3,16,.58));transition:transform .6s ease}
+.petal-envelope{position:relative;width:min(88vw,376px);aspect-ratio:400/294;border:0;padding:0;background:transparent;perspective:1400px;transform-style:preserve-3d;filter:drop-shadow(0 24px 40px rgba(42,17,44,.28));transition:transform .6s ease}
 .petal-envelope:hover:not(:disabled){transform:translateY(-4px)}
-.petal-envelope:focus-visible{outline:2px solid #f7dfaf;outline-offset:10px;border-radius:12px}
+.petal-envelope:focus-visible{outline:2px solid var(--accent);outline-offset:10px;border-radius:12px}
 .env-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
 
 .env-back,.env-lining,.env-pocket{position:absolute;inset:0;pointer-events:none}
@@ -239,7 +239,7 @@ body{font-size:20px;line-height:1.65}.names{font-size:clamp(64px,15vw,88px);line
 .seal-monogram{position:absolute;font:500 16px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.08em;color:#f9e5ba;text-shadow:0 1px 3px #140316}
 .seal-monogram em{font-style:italic;font-size:13px;margin:0 2px}
 
-.env-subhint{margin:26px 0 0;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:#f7dfaf;opacity:.92;text-shadow:0 2px 10px rgba(18,4,20,.75);transition:opacity .3s ease}
+.env-subhint{margin:26px 0 0;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);opacity:.8;transition:opacity .3s ease}
 
 /* Opening animation phases: unsealing -> opening flap -> card rising -> leaving */
 .entrance.unsealing .wax-seal{transform:translate(-50%,-72%) scale(1.18) rotate(-8deg);opacity:0}
