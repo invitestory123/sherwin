@@ -177,54 +177,61 @@ body{font-size:20px;line-height:1.65}.names{font-size:clamp(64px,15vw,88px);line
 
 .motion-paused .tower-hint,.motion-paused .meter .fill:after{animation:none!important}
 
-/* Interactive 3D petal/scalloped envelope opening (inspired by luxury editorial letter openings). */
-.theme-twilight-luxe .entrance{background:radial-gradient(circle at 50% 34%,#faf3ef 0%,#efe3ec 58%,#dfd0df 100%);color:var(--ink)}
-.env-stage{width:min(92vw,440px);padding:24px 12px;text-align:center;display:flex;flex-direction:column;align-items:center}
-.env-kicker{margin:0 0 8px;font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent);font-weight:600}
+/* Couture 3D scalloped pearl & midnight-plum velvet envelope opening. */
+.theme-twilight-luxe .entrance{background:radial-gradient(circle at 50% 24%,#fcf6f8 0%,#efe3eb 52%,#d7c1d4 100%);color:var(--ink)}
+.theme-twilight-luxe .entrance:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,rgba(255,255,255,.45) 0%,transparent 38%,rgba(62,21,66,.08) 68%,rgba(255,255,255,.3) 100%)}
+.env-stage{position:relative;width:min(92vw,440px);padding:24px 12px;text-align:center;display:flex;flex-direction:column;align-items:center}
+.env-kicker{margin:0 0 8px;font-size:13px;letter-spacing:.18em;text-transform:uppercase;color:var(--accent);font-weight:600}
 .env-couple{margin:0 0 28px;font:400 clamp(34px,9vw,48px)/1.15 "Imperial Script",Parisienne,cursive;color:var(--accent)}
 .env-couple span{display:inline-block}
 .env-couple i{font:400 20px/1 "Cormorant Garamond",Georgia,serif;font-style:italic;margin:0 10px;opacity:.85}
 
-.petal-envelope{position:relative;width:min(86vw,360px);aspect-ratio:1.36;border:0;padding:0;background:transparent;perspective:1200px;transform-style:preserve-3d;filter:drop-shadow(0 18px 34px rgba(42,17,44,.22));transition:transform .6s ease}
+.petal-envelope{position:relative;width:min(88vw,372px);aspect-ratio:400/294;border:0;padding:0;background:transparent;perspective:1350px;transform-style:preserve-3d;filter:drop-shadow(0 22px 38px rgba(38,11,42,.26));transition:transform .6s ease}
 .petal-envelope:hover:not(:disabled){transform:translateY(-3px)}
 .petal-envelope:focus-visible{outline:2px solid var(--accent);outline-offset:10px;border-radius:12px}
+.env-defs{position:absolute;width:0;height:0;pointer-events:none}
 
-.env-back,.env-lining{position:absolute;inset:0;border-radius:10px}
-.env-back{background:linear-gradient(155deg,#f8f2ef 0%,#eadfe6 100%);border:1px solid rgba(196,149,85,.35);box-shadow:inset 0 0 28px rgba(62,21,66,.08)}
-.env-lining{inset:4px;border-radius:8px;background:radial-gradient(circle at 50% 45%,#59205e 0%,#331036 72%,#220925 100%);opacity:.95;overflow:hidden}
-.env-lining:after{content:"";position:absolute;inset:8px;border:1px solid rgba(223,180,116,.38);border-radius:6px}
+.env-back,.env-lining,.env-pocket{position:absolute;inset:0;pointer-events:none}
+.env-back{border-radius:12px;background:linear-gradient(155deg,#faf4f6 0%,#e9dbe4 100%);border:1px solid rgba(196,149,85,.4);box-shadow:inset 0 0 26px rgba(62,21,66,.08)}
+.env-lining{z-index:1}
+.env-lining svg,.env-pocket svg,.env-flap-face svg{width:100%;height:100%;display:block}
 
-.env-card-peek{position:absolute;left:7%;right:7%;top:10%;bottom:10%;z-index:2;border-radius:6px;background:linear-gradient(180deg,#fdf9f6 0%,#f6ecf0 100%);border:1px solid rgba(196,149,85,.65);box-shadow:0 8px 24px rgba(34,9,37,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:16px;color:var(--ink);transform:translateY(0) scale(.96);opacity:0;transition:transform 1.15s cubic-bezier(.22,.85,.32,1),opacity .6s ease}
-.env-card-peek small{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--metal)}
-.env-card-peek strong{margin:8px 0 4px;font:400 clamp(26px,7vw,34px)/1.1 "Imperial Script",Parisienne,cursive;color:var(--accent)}
-.env-card-peek em{font-size:12px;font-style:italic;opacity:.8}
+.env-card-peek{position:absolute;left:7.5%;right:7.5%;top:11%;bottom:11%;z-index:2;border-radius:8px;background:linear-gradient(180deg,#fffcfa 0%,#f6ecf0 100%);border:1px solid rgba(196,149,85,.72);box-shadow:0 10px 26px rgba(34,9,37,.24);padding:7px;color:var(--ink);transform:translateY(0) scale(.95);opacity:0;transition:transform 1.15s cubic-bezier(.22,.85,.32,1),opacity .6s ease;pointer-events:none}
+.env-card-frame{width:100%;height:100%;border:1px solid rgba(196,149,85,.42);border-radius:5px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px}
+.env-card-peek small{font-size:10px;letter-spacing:.26em;text-transform:uppercase;color:var(--metal);font-weight:600}
+.env-card-peek strong{margin:7px 0 3px;font:400 clamp(26px,7vw,34px)/1.1 "Imperial Script",Parisienne,cursive;color:var(--accent)}
+.env-card-peek em{font-size:12px;font-style:italic;opacity:.82}
 
-.env-flap{position:absolute;inset:0;pointer-events:none}
-.env-flap-left{z-index:3;clip-path:polygon(0 0,54% 52%,0 100%);border-radius:10px 0 0 10px;background:linear-gradient(115deg,#fbf6f3 0%,#ece0e5 65%,#dfd0db 100%);box-shadow:inset -1px 0 0 rgba(196,149,85,.28)}
-.env-flap-right{z-index:3;clip-path:polygon(100% 0,46% 52%,100% 100%);border-radius:0 10px 10px 0;background:linear-gradient(245deg,#fbf6f3 0%,#ece0e5 65%,#dfd0db 100%);box-shadow:inset 1px 0 0 rgba(196,149,85,.28)}
-.env-flap-bottom{z-index:4;clip-path:polygon(0 100%,50% 42%,100% 100%);border-radius:0 0 10px 10px;background:radial-gradient(circle at 50% 80%,#fffaf7 0%,#efe3e8 65%,#e2d2dc 100%);filter:drop-shadow(0 -2px 6px rgba(42,17,44,.1))}
-.env-flap-top{z-index:5;clip-path:polygon(0 0,100% 0,50% 58%);border-radius:10px 10px 0 0;background:radial-gradient(circle at 50% 25%,#ffffff 0%,#f5ebe7 55%,#e8d8e1 100%);transform-origin:top center;transform-style:preserve-3d;transition:transform .95s cubic-bezier(.32,.84,.36,1),filter .6s ease;filter:drop-shadow(0 5px 10px rgba(42,17,44,.16));display:flex;align-items:flex-start;justify-content:center;padding-top:16%}
-.env-click-note{font:400 22px/1 "Imperial Script",Parisienne,cursive;color:var(--accent);opacity:.9;transition:opacity .3s ease}
+.env-pocket{z-index:4;filter:drop-shadow(0 -2px 8px rgba(38,11,42,.12))}
 
-.wax-seal{position:absolute;left:50%;top:53%;width:72px;height:72px;transform:translate(-50%,-50%);z-index:6;display:grid;place-items:center;transition:transform .45s cubic-bezier(.2,.9,.3,1),opacity .4s ease}
-.wax-seal:before{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(196,149,85,.65);animation:seal-ring 2.4s ease-out infinite}
+.env-flap-top{position:absolute;inset:0;z-index:5;pointer-events:none;transform-origin:top center;transform-style:preserve-3d;transition:transform 1s cubic-bezier(.32,.84,.36,1),filter .6s ease,z-index 0s linear .36s;filter:drop-shadow(0 8px 14px rgba(38,11,42,.16))}
+.env-flap-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.env-flap-front{display:flex;align-items:flex-start;justify-content:center}
+.env-flap-back{transform:rotateX(180deg)}
+.env-click-note{position:absolute;top:24%;left:50%;transform:translateX(-50%);font:400 22px/1 "Imperial Script",Parisienne,cursive;color:var(--accent);opacity:.92;white-space:nowrap;transition:opacity .3s ease}
+
+.env-botanical{position:absolute;left:-7%;bottom:-8%;width:33%;height:auto;z-index:7;pointer-events:none;filter:drop-shadow(0 6px 10px rgba(30,6,33,.24));transition:transform .8s ease,opacity .5s ease}
+
+.wax-seal{position:absolute;left:50%;top:60%;width:76px;height:76px;transform:translate(-50%,-50%);z-index:8;display:grid;place-items:center;pointer-events:none;transition:transform .45s cubic-bezier(.2,.9,.3,1),opacity .4s ease}
+.wax-seal:before{content:"";position:absolute;inset:-6px;border-radius:50%;border:1px solid rgba(196,149,85,.7);animation:seal-ring 2.4s ease-out infinite}
 @keyframes seal-ring{0%{transform:scale(.92);opacity:.85}100%{transform:scale(1.42);opacity:0}}
-.wax-seal svg{width:100%;height:100%;display:block;filter:drop-shadow(0 6px 12px rgba(34,9,37,.4))}
+.wax-seal svg{width:100%;height:100%;display:block;filter:drop-shadow(0 7px 14px rgba(30,6,33,.45))}
 .seal-monogram{position:absolute;font:500 16px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.08em;color:#f6e2b3;text-shadow:0 1px 2px #1a061c}
 .seal-monogram em{font-style:italic;font-size:13px;margin:0 2px}
 
-.env-subhint{margin:24px 0 0;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);opacity:.78;transition:opacity .3s ease}
+.env-subhint{margin:26px 0 0;font-size:11px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent);opacity:.78;transition:opacity .3s ease}
 
 /* Opening animation phases: unsealing -> opening flap -> card rising -> leaving */
-.entrance.unsealing .wax-seal{transform:translate(-50%,-62%) scale(1.18) rotate(-8deg);opacity:0}
+.entrance.unsealing .wax-seal{transform:translate(-50%,-72%) scale(1.18) rotate(-8deg);opacity:0}
 .entrance.unsealing .wax-seal:before{animation:none;opacity:0}
 .entrance.unsealing .env-click-note,.entrance.unsealing .env-subhint{opacity:0}
 
-.entrance.opening .env-flap-top{transform:rotateX(178deg);z-index:1;filter:drop-shadow(0 -2px 6px rgba(42,17,44,.08))}
+.entrance.opening .env-flap-top{transform:rotateX(178deg);z-index:1;filter:drop-shadow(0 -2px 6px rgba(38,11,42,.08))}
 .entrance.opening .env-card-peek{opacity:1;transform:translateY(-24%) scale(1)}
 
-.entrance.card-rising .env-card-peek{transform:translateY(-62%) scale(1.12);box-shadow:0 22px 46px rgba(34,9,37,.32)}
+.entrance.card-rising .env-card-peek{transform:translateY(-64%) scale(1.12);box-shadow:0 22px 48px rgba(30,6,33,.34)}
 .entrance.card-rising .petal-envelope{transform:translateY(14px)}
+.entrance.card-rising .env-botanical{transform:translate(-4px,4px) rotate(-3deg)}
 
 .theme-twilight-luxe .entrance.leaving{opacity:0;transition:opacity .9s ease}
-@media(max-width:380px){.wax-seal{width:62px;height:62px}.seal-monogram{font-size:14px}.env-click-note{font-size:19px}}
+@media(max-width:380px){.wax-seal{width:64px;height:64px}.seal-monogram{font-size:14px}.env-click-note{font-size:19px}}
