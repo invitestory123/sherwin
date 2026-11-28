@@ -29,38 +29,39 @@
         <button class="petal-envelope" id="open" aria-label="Open the wedding invitation">
           <svg class="env-defs" width="0" height="0" aria-hidden="true" focusable="false">
             <defs>
-              <linearGradient id="envFoil" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#b58547"/>
-                <stop offset="35%" stop-color="#f6dfb2"/>
-                <stop offset="68%" stop-color="#c99754"/>
-                <stop offset="100%" stop-color="#9e6d34"/>
+              <linearGradient id="luxGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#9e6d32"/>
+                <stop offset="28%" stop-color="#f9e5ba"/>
+                <stop offset="52%" stop-color="#d5a159"/>
+                <stop offset="76%" stop-color="#fae8c2"/>
+                <stop offset="100%" stop-color="#8d5d27"/>
               </linearGradient>
-              <linearGradient id="pearlSilk" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#fffdfb"/>
-                <stop offset="52%" stop-color="#f5e9ee"/>
-                <stop offset="100%" stop-color="#e5d3df"/>
-              </linearGradient>
-              <radialGradient id="pearlPocket" cx="50%" cy="76%" r="72%">
-                <stop offset="0%" stop-color="#fffcfa"/>
-                <stop offset="62%" stop-color="#f1e2ea"/>
-                <stop offset="100%" stop-color="#decad8"/>
-              </radialGradient>
-              <radialGradient id="plumVelvet" cx="50%" cy="42%" r="68%">
-                <stop offset="0%" stop-color="#5d2063"/>
-                <stop offset="58%" stop-color="#350f39"/>
+              <linearGradient id="plumPaper" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#4e1a54"/>
+                <stop offset="50%" stop-color="#340e39"/>
                 <stop offset="100%" stop-color="#1e0621"/>
+              </linearGradient>
+              <radialGradient id="plumPocket" cx="50%" cy="78%" r="72%">
+                <stop offset="0%" stop-color="#561d5c"/>
+                <stop offset="58%" stop-color="#320d36"/>
+                <stop offset="100%" stop-color="#1b051e"/>
               </radialGradient>
-              <pattern id="pearlScallops" width="28" height="20" patternUnits="userSpaceOnUse">
-                <path d="M0,20 Q14,4 28,20 M-14,10 Q0,-6 14,10 M14,10 Q28,-6 42,10" fill="none" stroke="#ffffff" stroke-opacity=".42" stroke-width="1"/>
-                <path d="M0,20 Q14,6 28,20" fill="none" stroke="#cfa5b8" stroke-opacity=".16" stroke-width=".8"/>
+              <linearGradient id="champagneSilk" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fffdf8"/>
+                <stop offset="52%" stop-color="#f4e6da"/>
+                <stop offset="100%" stop-color="#e4ceb8"/>
+              </linearGradient>
+              <pattern id="plumDamask" width="32" height="32" patternUnits="userSpaceOnUse">
+                <path d="M16,2 C20,8 24,12 30,16 C24,20 20,24 16,30 C12,24 8,20 2,16 C8,12 12,8 16,2 Z" fill="none" stroke="#dfb474" stroke-opacity=".13" stroke-width=".75"/>
+                <circle cx="16" cy="16" r="2.2" fill="#dfb474" fill-opacity=".14"/>
+                <circle cx="0" cy="0" r="1.4" fill="#dfb474" fill-opacity=".1"/>
+                <circle cx="32" cy="0" r="1.4" fill="#dfb474" fill-opacity=".1"/>
+                <circle cx="0" cy="32" r="1.4" fill="#dfb474" fill-opacity=".1"/>
+                <circle cx="32" cy="32" r="1.4" fill="#dfb474" fill-opacity=".1"/>
               </pattern>
-              <pattern id="plumFiligree" width="24" height="24" patternUnits="userSpaceOnUse">
-                <path d="M12,2 L22,12 L12,22 L2,12 Z" fill="none" stroke="#dfb474" stroke-opacity=".16" stroke-width=".7"/>
-                <circle cx="12" cy="12" r="2" fill="#dfb474" fill-opacity=".18"/>
-                <circle cx="0" cy="0" r="1.2" fill="#dfb474" fill-opacity=".14"/>
-                <circle cx="24" cy="0" r="1.2" fill="#dfb474" fill-opacity=".14"/>
-                <circle cx="0" cy="24" r="1.2" fill="#dfb474" fill-opacity=".14"/>
-                <circle cx="24" cy="24" r="1.2" fill="#dfb474" fill-opacity=".14"/>
+              <pattern id="silkMoire" width="28" height="18" patternUnits="userSpaceOnUse">
+                <path d="M0,18 Q14,4 28,18 M-14,9 Q0,-5 14,9 M14,9 Q28,-5 42,9" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width=".9"/>
+                <path d="M0,18 Q14,6 28,18" fill="none" stroke="#c99e6b" stroke-opacity=".14" stroke-width=".7"/>
               </pattern>
             </defs>
           </svg>
@@ -74,72 +75,81 @@
           <span class="env-back" aria-hidden="true"></span>
           <span class="env-lining" aria-hidden="true">
             <svg viewBox="0 0 400 294" preserveAspectRatio="none">
-              <rect x="6" y="6" width="388" height="282" rx="10" fill="url(#plumVelvet)"/>
-              <rect x="6" y="6" width="388" height="282" rx="10" fill="url(#plumFiligree)"/>
-              <rect x="14" y="14" width="372" height="266" rx="7" fill="none" stroke="url(#envFoil)" stroke-opacity=".55" stroke-width="1"/>
+              <rect x="6" y="6" width="388" height="282" rx="10" fill="url(#champagneSilk)"/>
+              <rect x="6" y="6" width="388" height="282" rx="10" fill="url(#silkMoire)" opacity=".75"/>
+              <rect x="14" y="14" width="372" height="266" rx="7" fill="none" stroke="url(#luxGold)" stroke-opacity=".65" stroke-width="1.1"/>
             </svg>
           </span>
           <span class="env-pocket" aria-hidden="true">
             <svg viewBox="0 0 400 294" preserveAspectRatio="none">
-              <!-- Left and right scalloped couture flaps -->
-              <path d="M4,12 C4,6 8,4 14,4 L188,142 C196,148 196,156 188,162 L14,290 C8,290 4,286 4,280 Z" fill="url(#pearlSilk)" stroke="url(#envFoil)" stroke-opacity=".45" stroke-width="1"/>
-              <path d="M4,12 C4,6 8,4 14,4 L188,142 C196,148 196,156 188,162 L14,290 C8,290 4,286 4,280 Z" fill="url(#pearlScallops)" opacity=".65"/>
-              <path d="M396,12 C396,6 392,4 386,4 L212,142 C204,148 204,156 212,162 L386,290 C392,290 396,286 396,280 Z" fill="url(#pearlSilk)" stroke="url(#envFoil)" stroke-opacity=".45" stroke-width="1"/>
-              <path d="M396,12 C396,6 392,4 386,4 L212,142 C204,148 204,156 212,162 L386,290 C392,290 396,286 396,280 Z" fill="url(#pearlScallops)" opacity=".65"/>
-              <!-- Bottom arched pocket lip with gold foil edge -->
-              <path d="M6,286 C56,238 144,144 200,126 C256,144 344,238 394,286 C392,290 386,292 380,292 L20,292 C14,292 8,290 6,286 Z" fill="url(#pearlPocket)"/>
-              <path d="M6,286 C56,238 144,144 200,126 C256,144 344,238 394,286 C392,290 386,292 380,292 L20,292 C14,292 8,290 6,286 Z" fill="url(#pearlScallops)" opacity=".75"/>
-              <path d="M12,284 C64,236 146,150 200,132 C254,150 336,236 388,284" fill="none" stroke="url(#envFoil)" stroke-width="1.4" stroke-opacity=".75"/>
-              <path d="M24,284 C74,238 150,158 200,141 C250,158 326,238 376,284" fill="none" stroke="url(#envFoil)" stroke-width=".65" stroke-opacity=".5"/>
+              <!-- Side velvet flaps with gold foil trim -->
+              <path d="M4,12 C4,6 8,4 14,4 L188,142 C196,148 196,156 188,162 L14,290 C8,290 4,286 4,280 Z" fill="url(#plumPaper)" stroke="url(#luxGold)" stroke-opacity=".55" stroke-width="1"/>
+              <path d="M4,12 C4,6 8,4 14,4 L188,142 C196,148 196,156 188,162 L14,290 C8,290 4,286 4,280 Z" fill="url(#plumDamask)" opacity=".85"/>
+              <path d="M396,12 C396,6 392,4 386,4 L212,142 C204,148 204,156 212,162 L386,290 C392,290 396,286 396,280 Z" fill="url(#plumPaper)" stroke="url(#luxGold)" stroke-opacity=".55" stroke-width="1"/>
+              <path d="M396,12 C396,6 392,4 386,4 L212,142 C204,148 204,156 212,162 L386,290 C392,290 396,286 396,280 Z" fill="url(#plumDamask)" opacity=".85"/>
+              <!-- Bottom arched pocket lip with ornate gold foil piping -->
+              <path d="M6,286 C56,238 144,144 200,126 C256,144 344,238 394,286 C392,290 386,292 380,292 L20,292 C14,292 8,290 6,286 Z" fill="url(#plumPocket)"/>
+              <path d="M6,286 C56,238 144,144 200,126 C256,144 344,238 394,286 C392,290 386,292 380,292 L20,292 C14,292 8,290 6,286 Z" fill="url(#plumDamask)" opacity=".95"/>
+              <path d="M12,284 C64,236 146,150 200,132 C254,150 336,236 388,284" fill="none" stroke="url(#luxGold)" stroke-width="1.6"/>
+              <path d="M24,284 C74,238 150,158 200,141 C250,158 326,238 376,284" fill="none" stroke="url(#luxGold)" stroke-width=".75" stroke-opacity=".65" stroke-dasharray="2 3"/>
             </svg>
           </span>
+          <!-- Champagne satin ribbon belly-band -->
+          <span class="env-ribbon" aria-hidden="true"></span>
           <span class="env-flap-top" aria-hidden="true">
             <span class="env-flap-face env-flap-front">
               <svg viewBox="0 0 400 294" preserveAspectRatio="none">
-                <path d="M8,6 C8,4 14,2 20,2 L380,2 C386,2 392,4 392,6 C378,66 322,102 276,126 C244,143 218,164 200,180 C182,164 156,143 124,126 C78,102 22,66 8,6 Z" fill="url(#pearlSilk)"/>
-                <path d="M8,6 C8,4 14,2 20,2 L380,2 C386,2 392,4 392,6 C378,66 322,102 276,126 C244,143 218,164 200,180 C182,164 156,143 124,126 C78,102 22,66 8,6 Z" fill="url(#pearlScallops)" opacity=".8"/>
-                <path d="M11,8 C26,64 80,99 125,122 C156,138 182,158 200,174 C218,158 244,138 275,122 C320,99 374,64 389,8" fill="none" stroke="url(#envFoil)" stroke-width="1.5"/>
-                <path d="M22,11 C38,60 88,92 129,113 C158,128 182,146 200,161 C218,146 242,128 271,113 C312,92 362,60 378,11" fill="none" stroke="url(#envFoil)" stroke-width=".7" stroke-opacity=".65"/>
-                <!-- Delicate gold crest flourish above the seal -->
-                <path d="M174,34 Q200,20 226,34 M186,40 Q200,32 214,40" fill="none" stroke="url(#envFoil)" stroke-width=".9" stroke-opacity=".8"/>
-                <circle cx="200" cy="24" r="2" fill="#c99754"/>
+                <path d="M8,6 C8,4 14,2 20,2 L380,2 C386,2 392,4 392,6 C378,66 322,102 276,126 C244,143 218,164 200,180 C182,164 156,143 124,126 C78,102 22,66 8,6 Z" fill="url(#plumPaper)"/>
+                <path d="M8,6 C8,4 14,2 20,2 L380,2 C386,2 392,4 392,6 C378,66 322,102 276,126 C244,143 218,164 200,180 C182,164 156,143 124,126 C78,102 22,66 8,6 Z" fill="url(#plumDamask)"/>
+                <path d="M11,8 C26,64 80,99 125,122 C156,138 182,158 200,174 C218,158 244,138 275,122 C320,99 374,64 389,8" fill="none" stroke="url(#luxGold)" stroke-width="1.8"/>
+                <path d="M22,11 C38,60 88,92 129,113 C158,128 182,146 200,161 C218,146 242,128 271,113 C312,92 362,60 378,11" fill="none" stroke="url(#luxGold)" stroke-width=".75" stroke-opacity=".75"/>
+                <!-- Delicate gold filigree crest & pearl accents -->
+                <path d="M158,28 Q180,18 200,26 Q220,18 242,28 M176,36 Q200,26 224,36" fill="none" stroke="url(#luxGold)" stroke-width="1" stroke-opacity=".85"/>
+                <circle cx="200" cy="20" r="2.5" fill="#f9e5ba"/>
+                <circle cx="154" cy="29" r="1.4" fill="#d5a159"/>
+                <circle cx="246" cy="29" r="1.4" fill="#d5a159"/>
               </svg>
               <span class="env-click-note">Click to open</span>
             </span>
             <span class="env-flap-face env-flap-back">
               <svg viewBox="0 0 400 294" preserveAspectRatio="none">
-                <path d="M8,6 C8,4 14,2 20,2 L380,2 C386,2 392,4 392,6 C378,66 322,102 276,126 C244,143 218,164 200,180 C182,164 156,143 124,126 C78,102 22,66 8,6 Z" fill="url(#plumVelvet)"/>
-                <path d="M8,6 C8,4 14,2 20,2 L380,2 C386,2 392,4 392,6 C378,66 322,102 276,126 C244,143 218,164 200,180 C182,164 156,143 124,126 C78,102 22,66 8,6 Z" fill="url(#plumFiligree)"/>
-                <path d="M14,10 C29,63 82,97 126,120 C157,136 182,155 200,170 C218,155 243,136 274,120 C318,97 371,63 386,10" fill="none" stroke="url(#envFoil)" stroke-width="1.2" stroke-opacity=".85"/>
+                <path d="M8,6 C8,4 14,2 20,2 L380,2 C386,2 392,4 392,6 C378,66 322,102 276,126 C244,143 218,164 200,180 C182,164 156,143 124,126 C78,102 22,66 8,6 Z" fill="url(#champagneSilk)"/>
+                <path d="M8,6 C8,4 14,2 20,2 L380,2 C386,2 392,4 392,6 C378,66 322,102 276,126 C244,143 218,164 200,180 C182,164 156,143 124,126 C78,102 22,66 8,6 Z" fill="url(#silkMoire)" opacity=".8"/>
+                <path d="M14,10 C29,63 82,97 126,120 C157,136 182,155 200,170 C218,155 243,136 274,120 C318,97 371,63 386,10" fill="none" stroke="url(#luxGold)" stroke-width="1.3"/>
               </svg>
             </span>
           </span>
-          <!-- Tucked Midnight Plum & Pearl Botanical Sprig -->
-          <svg class="env-botanical" viewBox="0 0 130 96" aria-hidden="true">
-            <path d="M120,76 C94,75 66,68 44,54" fill="none" stroke="#5d6f54" stroke-width="2" stroke-linecap="round"/>
-            <path d="M68,66 C56,52 44,47 30,52 C42,64 56,70 68,66 Z" fill="#461b4b" stroke="#dfb474" stroke-opacity=".45" stroke-width=".7"/>
-            <path d="M88,73 C78,84 64,87 52,80 C64,70 76,68 88,73 Z" fill="#3a133e" stroke="#dfb474" stroke-opacity=".4" stroke-width=".7"/>
-            <path d="M46,54 C30,36 12,32 6,46 C2,58 18,70 36,64 C44,61 48,57 46,54 Z" fill="#5e2164" stroke="#dfb474" stroke-opacity=".55" stroke-width=".9"/>
-            <path d="M42,53 C28,42 16,42 12,50 C10,56 20,62 34,58" fill="#82348a" opacity=".65"/>
-            <circle cx="24" cy="49" r="3" fill="#f6e2b3"/>
-            <circle cx="106" cy="76" r="3.2" fill="#fcf7f4" stroke="#c99754" stroke-width=".6"/>
-            <circle cx="96" cy="80" r="2.2" fill="#fcf7f4" stroke="#c99754" stroke-width=".5"/>
+          <span class="env-glint" aria-hidden="true"></span>
+          <!-- Tucked Pearl Magnolia & Antique Gold Leaves -->
+          <svg class="env-botanical" viewBox="0 0 140 105" aria-hidden="true">
+            <path d="M128,82 C98,80 68,72 44,56" fill="none" stroke="#a6814c" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M72,70 C58,54 44,48 30,54 C42,68 58,74 72,70 Z" fill="#4e1a54" stroke="#f2d69b" stroke-opacity=".6" stroke-width=".8"/>
+            <path d="M94,77 C83,90 67,92 54,84 C67,73 80,71 94,77 Z" fill="#3a123e" stroke="#f2d69b" stroke-opacity=".55" stroke-width=".8"/>
+            <path d="M46,56 C30,36 10,33 5,48 C1,61 18,74 37,67 C45,64 49,59 46,56 Z" fill="#fffaf4" stroke="#d5a159" stroke-opacity=".7" stroke-width=".9"/>
+            <path d="M41,54 C28,43 16,44 12,52 C10,58 21,64 34,60" fill="#f1dbe5" opacity=".75"/>
+            <circle cx="24" cy="51" r="3.2" fill="#d5a159"/>
+            <circle cx="114" cy="82" r="3.6" fill="#fffdf9" stroke="#d5a159" stroke-width=".7"/>
+            <circle cx="102" cy="86" r="2.4" fill="#fffdf9" stroke="#d5a159" stroke-width=".6"/>
           </svg>
           <span class="wax-seal" id="wax-seal" aria-hidden="true">
             <svg viewBox="0 0 100 100" aria-hidden="true">
               <defs>
-                <radialGradient id="plumWax" cx="36%" cy="30%" r="70%">
-                  <stop offset="0%" stop-color="#7c2e82"/>
-                  <stop offset="48%" stop-color="#431548"/>
-                  <stop offset="100%" stop-color="#1e0621"/>
+                <radialGradient id="goldWax" cx="35%" cy="28%" r="72%">
+                  <stop offset="0%" stop-color="#fff0c8"/>
+                  <stop offset="38%" stop-color="#dfb16b"/>
+                  <stop offset="76%" stop-color="#a87535"/>
+                  <stop offset="100%" stop-color="#6b4519"/>
+                </radialGradient>
+                <radialGradient id="plumCenter" cx="40%" cy="34%" r="68%">
+                  <stop offset="0%" stop-color="#6f2775"/>
+                  <stop offset="55%" stop-color="#3b113f"/>
+                  <stop offset="100%" stop-color="#1d0620"/>
                 </radialGradient>
               </defs>
-              <path d="M50,3 C59,2 68,7 76,11 C85,15 92,23 95,33 C98,43 96,54 93,64 C90,74 83,84 73,90 C63,95 51,97 40,95 C29,93 18,87 12,77 C5,67 3,55 5,43 C7,31 12,20 21,13 C30,6 40,4 50,3 Z" fill="url(#plumWax)" stroke="url(#envFoil)" stroke-width="1.3"/>
-              <path d="M22,30 C28,17 42,11 56,13" fill="none" stroke="#ffffff" stroke-opacity=".22" stroke-width="2.5" stroke-linecap="round"/>
-              <circle cx="50" cy="50" r="34" fill="none" stroke="url(#envFoil)" stroke-width="1.2"/>
-              <circle cx="50" cy="50" r="30" fill="none" stroke="url(#envFoil)" stroke-opacity=".45" stroke-width=".7" stroke-dasharray="2 3"/>
-              <!-- Tiny laurel crest arcs -->
-              <path d="M28,62 Q23,50 28,38 M72,62 Q77,50 72,38" fill="none" stroke="#f2d69b" stroke-opacity=".65" stroke-width="1" stroke-linecap="round"/>
+              <path d="M50,3 C59,2 68,7 76,11 C85,15 92,23 95,33 C98,43 96,54 93,64 C90,74 83,84 73,90 C63,95 51,97 40,95 C29,93 18,87 12,77 C5,67 3,55 5,43 C7,31 12,20 21,13 C30,6 40,4 50,3 Z" fill="url(#goldWax)" stroke="#fff0c8" stroke-opacity=".55" stroke-width="1"/>
+              <circle cx="50" cy="50" r="34" fill="url(#plumCenter)" stroke="#f9e5ba" stroke-width="1.3"/>
+              <circle cx="50" cy="50" r="30" fill="none" stroke="#dfb474" stroke-opacity=".55" stroke-width=".75" stroke-dasharray="2 2.5"/>
+              <path d="M27,63 Q21,50 27,37 M73,63 Q79,50 73,37" fill="none" stroke="#f9e5ba" stroke-opacity=".78" stroke-width="1.1" stroke-linecap="round"/>
             </svg>
             <span class="seal-monogram">L<em>&amp;</em>S</span>
           </span>
