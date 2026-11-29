@@ -30,55 +30,47 @@
           <svg class="env-defs" width="0" height="0" aria-hidden="true" focusable="false">
             <defs>
               <linearGradient id="luxGold" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#9b682c"/>
-                <stop offset="25%" stop-color="#fcebc3"/>
-                <stop offset="50%" stop-color="#d49e52"/>
-                <stop offset="75%" stop-color="#fff0ca"/>
-                <stop offset="100%" stop-color="#875520"/>
+                <stop offset="0%" stop-color="#a87638"/>
+                <stop offset="30%" stop-color="#f6e0b3"/>
+                <stop offset="55%" stop-color="#cfa058"/>
+                <stop offset="80%" stop-color="#fbe9c5"/>
+                <stop offset="100%" stop-color="#8f5e28"/>
               </linearGradient>
               <linearGradient id="velvetShadeL" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#120215" stop-opacity=".18"/>
-                <stop offset="85%" stop-color="#120215" stop-opacity=".42"/>
-                <stop offset="100%" stop-color="#0a010c" stop-opacity=".62"/>
+                <stop offset="0%" stop-color="#0d010f" stop-opacity=".15"/>
+                <stop offset="82%" stop-color="#0d010f" stop-opacity=".42"/>
+                <stop offset="100%" stop-color="#060008" stop-opacity=".68"/>
               </linearGradient>
               <linearGradient id="velvetShadeR" x1="1" y1="0" x2="0" y2="0">
-                <stop offset="0%" stop-color="#120215" stop-opacity=".18"/>
-                <stop offset="85%" stop-color="#120215" stop-opacity=".42"/>
-                <stop offset="100%" stop-color="#0a010c" stop-opacity=".62"/>
+                <stop offset="0%" stop-color="#0d010f" stop-opacity=".15"/>
+                <stop offset="82%" stop-color="#0d010f" stop-opacity=".42"/>
+                <stop offset="100%" stop-color="#060008" stop-opacity=".68"/>
               </linearGradient>
               <linearGradient id="velvetShadeTop" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity=".06"/>
-                <stop offset="65%" stop-color="#120215" stop-opacity=".05"/>
-                <stop offset="100%" stop-color="#0a010c" stop-opacity=".38"/>
+                <stop offset="0%" stop-color="#ffffff" stop-opacity=".08"/>
+                <stop offset="72%" stop-color="#0d010f" stop-opacity=".06"/>
+                <stop offset="100%" stop-color="#060008" stop-opacity=".44"/>
               </linearGradient>
               <linearGradient id="velvetShadeBot" x1="0" y1="1" x2="0" y2="0">
-                <stop offset="0%" stop-color="#0c010e" stop-opacity=".22"/>
-                <stop offset="70%" stop-color="#120215" stop-opacity=".08"/>
-                <stop offset="100%" stop-color="#ffffff" stop-opacity=".06"/>
+                <stop offset="0%" stop-color="#09010b" stop-opacity=".28"/>
+                <stop offset="70%" stop-color="#0d010f" stop-opacity=".06"/>
+                <stop offset="100%" stop-color="#ffffff" stop-opacity=".08"/>
               </linearGradient>
               <linearGradient id="champagneSilk" x1="0" y1="0" x2="1" y2="1">
                 <stop offset="0%" stop-color="#fffdf8"/>
                 <stop offset="52%" stop-color="#f4e6da"/>
                 <stop offset="100%" stop-color="#e4ceb8"/>
               </linearGradient>
-              <linearGradient id="diamondFacet" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#ffffff"/>
-                <stop offset="45%" stop-color="#e6f1ff"/>
-                <stop offset="75%" stop-color="#f6e9ff"/>
-                <stop offset="100%" stop-color="#b9cbe8"/>
-              </linearGradient>
               <pattern id="velvetDiamondTex" width="400" height="294" patternUnits="userSpaceOnUse">
+                <image href="./assets/velvet-diamond.jpg" x="0" y="0" width="400" height="294" preserveAspectRatio="xMidYMid slice"/>
+              </pattern>
+              <pattern id="velvetDiamondTop" width="400" height="294" patternUnits="userSpaceOnUse" patternTransform="translate(18 -24)">
                 <image href="./assets/velvet-diamond.jpg" x="0" y="0" width="400" height="294" preserveAspectRatio="xMidYMid slice"/>
               </pattern>
               <pattern id="silkMoire" width="28" height="18" patternUnits="userSpaceOnUse">
                 <path d="M0,18 Q14,4 28,18 M-14,9 Q0,-5 14,9 M14,9 Q28,-5 42,9" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width=".9"/>
                 <path d="M0,18 Q14,6 28,18" fill="none" stroke="#c99e6b" stroke-opacity=".14" stroke-width=".7"/>
               </pattern>
-              <g id="gemCut">
-                <circle cx="0" cy="0" r="5" fill="url(#luxGold)"/>
-                <polygon points="0,-4 3.8,-1.2 2.4,3.4 -2.4,3.4 -3.8,-1.2" fill="url(#diamondFacet)" stroke="#ffffff" stroke-width=".4"/>
-                <polygon points="0,-2.3 2.1,-.7 1.3,1.9 -1.3,1.9 -2.1,-.7" fill="#ffffff" fill-opacity=".85"/>
-              </g>
             </defs>
           </svg>
           <span class="env-card-peek" aria-hidden="true">
@@ -93,118 +85,42 @@
             <svg viewBox="0 0 400 294" preserveAspectRatio="none">
               <rect x="6" y="6" width="388" height="282" rx="10" fill="url(#champagneSilk)"/>
               <rect x="6" y="6" width="388" height="282" rx="10" fill="url(#silkMoire)" opacity=".75"/>
-              <rect x="14" y="14" width="372" height="266" rx="7" fill="none" stroke="url(#luxGold)" stroke-opacity=".75" stroke-width="1.2"/>
+              <rect x="14" y="14" width="372" height="266" rx="7" fill="none" stroke="url(#luxGold)" stroke-opacity=".7" stroke-width="1"/>
             </svg>
           </span>
           <span class="env-pocket" aria-hidden="true">
             <svg viewBox="0 0 400 294" preserveAspectRatio="none">
-              <!-- Side tufted diamond-velvet flaps -->
-              <path d="M4,12 C4,6 8,4 14,4 L188,142 C196,148 196,156 188,162 L14,290 C8,290 4,286 4,280 Z" fill="url(#velvetDiamondTex)" stroke="url(#luxGold)" stroke-opacity=".75" stroke-width="1.3"/>
-              <path d="M4,12 C4,6 8,4 14,4 L188,142 C196,148 196,156 188,162 L14,290 C8,290 4,286 4,280 Z" fill="url(#velvetShadeL)"/>
-              <path d="M396,12 C396,6 392,4 386,4 L212,142 C204,148 204,156 212,162 L386,290 C392,290 396,286 396,280 Z" fill="url(#velvetDiamondTex)" stroke="url(#luxGold)" stroke-opacity=".75" stroke-width="1.3"/>
-              <path d="M396,12 C396,6 392,4 386,4 L212,142 C204,148 204,156 212,162 L386,290 C392,290 396,286 396,280 Z" fill="url(#velvetShadeR)"/>
-              <!-- Bottom arched pocket lip with gold piping & jewel work -->
-              <path d="M6,286 C56,238 144,144 200,126 C256,144 344,238 394,286 C392,290 386,292 380,292 L20,292 C14,292 8,290 6,286 Z" fill="url(#velvetDiamondTex)"/>
-              <path d="M6,286 C56,238 144,144 200,126 C256,144 344,238 394,286 C392,290 386,292 380,292 L20,292 C14,292 8,290 6,286 Z" fill="url(#velvetShadeBot)"/>
-              <path d="M12,284 C64,236 146,150 200,132 C254,150 336,236 388,284" fill="none" stroke="url(#luxGold)" stroke-width="2.4"/>
-              <path d="M22,284 C72,238 149,156 200,139 C251,156 328,238 378,284" fill="none" stroke="url(#luxGold)" stroke-width=".95" stroke-opacity=".85" stroke-dasharray="2.5 2.5"/>
-              <path d="M36,278 Q58,266 72,276 Q84,264 102,276 M364,278 Q342,266 328,276 Q316,264 298,276" fill="none" stroke="url(#luxGold)" stroke-width="1.15" stroke-opacity=".8"/>
-              <use href="#gemCut" transform="translate(98 218) scale(.8)"/>
-              <use href="#gemCut" x="200" y="256"/>
-              <use href="#gemCut" transform="translate(302 218) scale(.8)"/>
-              <use href="#gemCut" transform="translate(150 268) scale(.76)"/>
-              <use href="#gemCut" transform="translate(250 268) scale(.76)"/>
+              <!-- Side crushed-velvet diamond flaps -->
+              <path d="M4,10 C4,5 8,3 14,3 L194,148 L14,291 C8,291 4,287 4,282 Z" fill="url(#velvetDiamondTex)"/>
+              <path d="M4,10 C4,5 8,3 14,3 L194,148 L14,291 C8,291 4,287 4,282 Z" fill="url(#velvetShadeL)" stroke="url(#luxGold)" stroke-opacity=".55" stroke-width=".9"/>
+              <path d="M396,10 C396,5 392,3 386,3 L206,148 L386,291 C392,291 396,287 396,282 Z" fill="url(#velvetDiamondTex)"/>
+              <path d="M396,10 C396,5 392,3 386,3 L206,148 L386,291 C392,291 396,287 396,282 Z" fill="url(#velvetShadeR)" stroke="url(#luxGold)" stroke-opacity=".55" stroke-width=".9"/>
+              <!-- Bottom tailored velvet pocket flap with fine antique-gold piping -->
+              <path d="M6,287 L176,142 Q200,124 224,142 L394,287 C392,291 386,292 380,292 L20,292 C14,292 8,291 6,287 Z" fill="url(#velvetDiamondTex)"/>
+              <path d="M6,287 L176,142 Q200,124 224,142 L394,287 C392,291 386,292 380,292 L20,292 C14,292 8,291 6,287 Z" fill="url(#velvetShadeBot)"/>
+              <path d="M10,285 L176,143 Q200,125 224,143 L390,285" fill="none" stroke="url(#luxGold)" stroke-width="1.2" stroke-opacity=".85"/>
             </svg>
           </span>
-          <!-- Velvet & diamond-beaded belly-band -->
-          <span class="env-ribbon" aria-hidden="true"></span>
           <span class="env-flap-top" aria-hidden="true">
             <span class="env-flap-face env-flap-front">
               <svg viewBox="0 0 400 294" preserveAspectRatio="none">
-                <path d="M8,6 C8,4 14,2 20,2 L380,2 C386,2 392,4 392,6 C378,66 322,102 276,126 C244,143 218,164 200,180 C182,164 156,143 124,126 C78,102 22,66 8,6 Z" fill="url(#velvetDiamondTex)"/>
-                <path d="M8,6 C8,4 14,2 20,2 L380,2 C386,2 392,4 392,6 C378,66 322,102 276,126 C244,143 218,164 200,180 C182,164 156,143 124,126 C78,102 22,66 8,6 Z" fill="url(#velvetShadeTop)"/>
-                <!-- Heavy antique-gold filigree border & inner lace embroidery -->
-                <path d="M11,8 C26,64 80,99 125,122 C156,138 182,158 200,174 C218,158 244,138 275,122 C320,99 374,64 389,8" fill="none" stroke="url(#luxGold)" stroke-width="2.6"/>
-                <path d="M21,11 C37,60 87,92 128,113 C158,128 182,146 200,161 C218,146 242,128 272,113 C313,92 363,60 379,11" fill="none" stroke="url(#luxGold)" stroke-width="1" stroke-opacity=".88"/>
-                <path d="M27,13 C44,58 92,89 131,109 C159,123 182,140 200,154 C218,140 241,123 269,109 C308,89 356,58 373,13" fill="none" stroke="url(#luxGold)" stroke-width=".75" stroke-opacity=".7" stroke-dasharray="1.5 3"/>
-                <path d="M148,26 Q175,14 200,24 Q225,14 252,26 M166,35 Q186,26 200,32 Q214,26 234,35" fill="none" stroke="url(#luxGold)" stroke-width="1.25" stroke-opacity=".92"/>
-                <path d="M40,20 Q62,16 74,34 Q54,36 40,20 Z M360,20 Q338,16 326,34 Q346,36 360,20 Z" fill="none" stroke="url(#luxGold)" stroke-width="1" stroke-opacity=".8"/>
-                <use href="#gemCut" x="200" y="21"/>
-                <use href="#gemCut" transform="translate(148 26) scale(.75)"/>
-                <use href="#gemCut" transform="translate(252 26) scale(.75)"/>
-                <use href="#gemCut" x="88" y="96"/>
-                <use href="#gemCut" x="312" y="96"/>
-                <use href="#gemCut" x="142" y="128"/>
-                <use href="#gemCut" x="258" y="128"/>
+                <path d="M8,5 C8,3 14,2 20,2 L380,2 C386,2 392,3 392,5 C376,60 318,100 200,178 C82,100 24,60 8,5 Z" fill="url(#velvetDiamondTop)"/>
+                <path d="M8,5 C8,3 14,2 20,2 L380,2 C386,2 392,3 392,5 C376,60 318,100 200,178 C82,100 24,60 8,5 Z" fill="url(#velvetShadeTop)"/>
+                <path d="M10,7 C26,59 84,99 200,175 C316,99 374,59 390,7" fill="none" stroke="url(#luxGold)" stroke-width="1.35" stroke-opacity=".9"/>
               </svg>
               <span class="env-click-note">Click to open</span>
             </span>
             <span class="env-flap-face env-flap-back">
               <svg viewBox="0 0 400 294" preserveAspectRatio="none">
-                <path d="M8,6 C8,4 14,2 20,2 L380,2 C386,2 392,4 392,6 C378,66 322,102 276,126 C244,143 218,164 200,180 C182,164 156,143 124,126 C78,102 22,66 8,6 Z" fill="url(#champagneSilk)"/>
-                <path d="M8,6 C8,4 14,2 20,2 L380,2 C386,2 392,4 392,6 C378,66 322,102 276,126 C244,143 218,164 200,180 C182,164 156,143 124,126 C78,102 22,66 8,6 Z" fill="url(#silkMoire)" opacity=".8"/>
-                <path d="M14,10 C29,63 82,97 126,120 C157,136 182,155 200,170 C218,155 243,136 274,120 C318,97 371,63 386,10" fill="none" stroke="url(#luxGold)" stroke-width="1.5"/>
+                <path d="M8,5 C8,3 14,2 20,2 L380,2 C386,2 392,3 392,5 C376,60 318,100 200,178 C82,100 24,60 8,5 Z" fill="url(#champagneSilk)"/>
+                <path d="M8,5 C8,3 14,2 20,2 L380,2 C386,2 392,3 392,5 C376,60 318,100 200,178 C82,100 24,60 8,5 Z" fill="url(#silkMoire)" opacity=".8"/>
+                <path d="M13,9 C29,59 86,98 200,172 C314,98 371,59 387,9" fill="none" stroke="url(#luxGold)" stroke-width="1.2"/>
               </svg>
             </span>
           </span>
-          <!-- Live animated diamond twinkle flares -->
-          <span class="env-sparkles" aria-hidden="true">
-            <i class="jewel-star s1"></i>
-            <i class="jewel-star s2"></i>
-            <i class="jewel-star s3"></i>
-            <i class="jewel-star s4"></i>
-            <i class="jewel-star s5"></i>
-          </span>
           <span class="env-glint" aria-hidden="true"></span>
-          <!-- Tucked Pearl Magnolia & Antique Gold Leaves -->
-          <svg class="env-botanical" viewBox="0 0 140 105" aria-hidden="true">
-            <path d="M128,82 C98,80 68,72 44,56" fill="none" stroke="#a6814c" stroke-width="1.8" stroke-linecap="round"/>
-            <path d="M72,70 C58,54 44,48 30,54 C42,68 58,74 72,70 Z" fill="#4e1a54" stroke="#f2d69b" stroke-opacity=".6" stroke-width=".8"/>
-            <path d="M94,77 C83,90 67,92 54,84 C67,73 80,71 94,77 Z" fill="#3a123e" stroke="#f2d69b" stroke-opacity=".55" stroke-width=".8"/>
-            <path d="M46,56 C30,36 10,33 5,48 C1,61 18,74 37,67 C45,64 49,59 46,56 Z" fill="#fffaf4" stroke="#d5a159" stroke-opacity=".7" stroke-width=".9"/>
-            <path d="M41,54 C28,43 16,44 12,52 C10,58 21,64 34,60" fill="#f1dbe5" opacity=".75"/>
-            <circle cx="24" cy="51" r="3.2" fill="#d5a159"/>
-            <circle cx="114" cy="82" r="3.6" fill="#fffdf9" stroke="#d5a159" stroke-width=".7"/>
-            <circle cx="102" cy="86" r="2.4" fill="#fffdf9" stroke="#d5a159" stroke-width=".6"/>
-          </svg>
           <span class="wax-seal" id="wax-seal" aria-hidden="true">
-            <svg viewBox="0 0 112 112" aria-hidden="true">
-              <defs>
-                <radialGradient id="goldWax" cx="35%" cy="28%" r="72%">
-                  <stop offset="0%" stop-color="#fff4d1"/>
-                  <stop offset="36%" stop-color="#dfb16b"/>
-                  <stop offset="76%" stop-color="#a87535"/>
-                  <stop offset="100%" stop-color="#6b4519"/>
-                </radialGradient>
-                <radialGradient id="plumCenter" cx="40%" cy="34%" r="68%">
-                  <stop offset="0%" stop-color="#762a7d"/>
-                  <stop offset="55%" stop-color="#3b113f"/>
-                  <stop offset="100%" stop-color="#19041c"/>
-                </radialGradient>
-              </defs>
-              <!-- Outer burnished gold crest wax -->
-              <path d="M56,6 C65,5 74,10 82,14 C91,18 98,26 101,36 C104,46 102,57 99,67 C96,77 89,87 79,93 C69,98 57,100 46,98 C35,96 24,90 18,80 C11,70 9,58 11,46 C13,34 18,23 27,16 C36,9 46,7 56,6 Z" fill="url(#goldWax)" stroke="#fff4d1" stroke-opacity=".65" stroke-width="1.1"/>
-              <!-- Velvet plum center medallion -->
-              <circle cx="56" cy="56" r="33" fill="url(#plumCenter)" stroke="#fff0c8" stroke-width="1.3"/>
-              <circle cx="56" cy="56" r="29" fill="none" stroke="#dfb474" stroke-opacity=".55" stroke-width=".75" stroke-dasharray="2 2.5"/>
-              <path d="M33,69 Q27,56 33,43 M79,69 Q85,56 79,43" fill="none" stroke="#f9e5ba" stroke-opacity=".8" stroke-width="1.1" stroke-linecap="round"/>
-              <!-- 12-diamond halo encircling the royal crest -->
-              <g>
-                <polygon points="56,14 59,18 56,22 53,18" fill="url(#diamondFacet)" stroke="#ffffff" stroke-width=".4"/>
-                <polygon points="77,19.5 78.5,24.5 74,27 72.5,22" fill="url(#diamondFacet)" stroke="#ffffff" stroke-width=".4"/>
-                <polygon points="92.5,35 91.5,40 87,40.5 87.5,35.5" fill="url(#diamondFacet)" stroke="#ffffff" stroke-width=".4"/>
-                <polygon points="98,56 94,59 90,56 94,53" fill="url(#diamondFacet)" stroke="#ffffff" stroke-width=".4"/>
-                <polygon points="92.5,77 87.5,76.5 87,71.5 91.5,72" fill="url(#diamondFacet)" stroke="#ffffff" stroke-width=".4"/>
-                <polygon points="77,92.5 72.5,90 74,85 78.5,87.5" fill="url(#diamondFacet)" stroke="#ffffff" stroke-width=".4"/>
-                <polygon points="56,98 53,94 56,90 59,94" fill="url(#diamondFacet)" stroke="#ffffff" stroke-width=".4"/>
-                <polygon points="35,92.5 33.5,87.5 38,85 39.5,90" fill="url(#diamondFacet)" stroke="#ffffff" stroke-width=".4"/>
-                <polygon points="19.5,77 20.5,72 25,71.5 24.5,76.5" fill="url(#diamondFacet)" stroke="#ffffff" stroke-width=".4"/>
-                <polygon points="14,56 18,53 22,56 18,59" fill="url(#diamondFacet)" stroke="#ffffff" stroke-width=".4"/>
-                <polygon points="19.5,35 24.5,35.5 25,40.5 20.5,40" fill="url(#diamondFacet)" stroke="#ffffff" stroke-width=".4"/>
-                <polygon points="35,19.5 39.5,22 38,27 33.5,24.5" fill="url(#diamondFacet)" stroke="#ffffff" stroke-width=".4"/>
-              </g>
-            </svg>
-            <span class="seal-monogram">L<em>&amp;</em>S</span>
+            <img src="./assets/wax-seal.webp" alt="">
           </span>
         </button>
         <p class="env-subhint">Tap the wax seal to open your invitation</p>
