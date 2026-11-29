@@ -24,106 +24,113 @@
     <canvas id="fx" aria-hidden="true"></canvas>
     <div class="entrance" id="entrance">
       <div class="env-stage">
-        <p class="env-kicker">You have received a letter from</p>
-        <p class="env-couple"><span>${text(data.couple.first)}</span><i>&amp;</i><span>${text(data.couple.second)}</span></p>
         <button class="petal-envelope" id="open" aria-label="Open the wedding invitation">
           <svg class="env-defs" width="0" height="0" aria-hidden="true" focusable="false">
             <defs>
-              <linearGradient id="luxGold" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#a87638"/>
-                <stop offset="30%" stop-color="#f6e0b3"/>
-                <stop offset="55%" stop-color="#cfa058"/>
-                <stop offset="80%" stop-color="#fbe9c5"/>
-                <stop offset="100%" stop-color="#8f5e28"/>
+              <linearGradient id="nacreShadeL" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#f7efe6" stop-opacity=".06"/>
+                <stop offset="82%" stop-color="#6e543c" stop-opacity=".14"/>
+                <stop offset="100%" stop-color="#4e3824" stop-opacity=".28"/>
               </linearGradient>
-              <linearGradient id="velvetShadeL" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#0d010f" stop-opacity=".15"/>
-                <stop offset="82%" stop-color="#0d010f" stop-opacity=".42"/>
-                <stop offset="100%" stop-color="#060008" stop-opacity=".68"/>
+              <linearGradient id="nacreShadeR" x1="1" y1="0" x2="0" y2="0">
+                <stop offset="0%" stop-color="#f7efe6" stop-opacity=".06"/>
+                <stop offset="82%" stop-color="#6e543c" stop-opacity=".14"/>
+                <stop offset="100%" stop-color="#4e3824" stop-opacity=".28"/>
               </linearGradient>
-              <linearGradient id="velvetShadeR" x1="1" y1="0" x2="0" y2="0">
-                <stop offset="0%" stop-color="#0d010f" stop-opacity=".15"/>
-                <stop offset="82%" stop-color="#0d010f" stop-opacity=".42"/>
-                <stop offset="100%" stop-color="#060008" stop-opacity=".68"/>
+              <linearGradient id="nacreShadeTop" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity=".12"/>
+                <stop offset="76%" stop-color="#7d6146" stop-opacity=".05"/>
+                <stop offset="100%" stop-color="#5a432d" stop-opacity=".22"/>
               </linearGradient>
-              <linearGradient id="velvetShadeTop" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity=".08"/>
-                <stop offset="72%" stop-color="#0d010f" stop-opacity=".06"/>
-                <stop offset="100%" stop-color="#060008" stop-opacity=".44"/>
+              <linearGradient id="nacreShadeBot" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0%" stop-color="#6e543c" stop-opacity=".12"/>
+                <stop offset="75%" stop-color="#8b6f54" stop-opacity=".04"/>
+                <stop offset="100%" stop-color="#ffffff" stop-opacity=".16"/>
               </linearGradient>
-              <linearGradient id="velvetShadeBot" x1="0" y1="1" x2="0" y2="0">
-                <stop offset="0%" stop-color="#09010b" stop-opacity=".28"/>
-                <stop offset="70%" stop-color="#0d010f" stop-opacity=".06"/>
-                <stop offset="100%" stop-color="#ffffff" stop-opacity=".08"/>
-              </linearGradient>
-              <linearGradient id="champagneSilk" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#fffdf8"/>
-                <stop offset="52%" stop-color="#f4e6da"/>
-                <stop offset="100%" stop-color="#e4ceb8"/>
-              </linearGradient>
-              <pattern id="velvetDiamondTex" width="400" height="294" patternUnits="userSpaceOnUse">
-                <image href="./assets/velvet-diamond.jpg" x="0" y="0" width="400" height="294" preserveAspectRatio="xMidYMid slice"/>
+              <pattern id="nacreTex" width="360" height="350" patternUnits="userSpaceOnUse">
+                <image href="./assets/nacre-shell.webp" x="0" y="0" width="360" height="350" preserveAspectRatio="xMidYMid slice"/>
               </pattern>
-              <pattern id="velvetDiamondTop" width="400" height="294" patternUnits="userSpaceOnUse" patternTransform="translate(18 -24)">
-                <image href="./assets/velvet-diamond.jpg" x="0" y="0" width="400" height="294" preserveAspectRatio="xMidYMid slice"/>
+              <pattern id="nacreTopTex" width="360" height="350" patternUnits="userSpaceOnUse" patternTransform="translate(14 -12)">
+                <image href="./assets/nacre-shell.webp" x="0" y="0" width="360" height="350" preserveAspectRatio="xMidYMid slice"/>
               </pattern>
-              <pattern id="silkMoire" width="28" height="18" patternUnits="userSpaceOnUse">
-                <path d="M0,18 Q14,4 28,18 M-14,9 Q0,-5 14,9 M14,9 Q28,-5 42,9" fill="none" stroke="#ffffff" stroke-opacity=".45" stroke-width=".9"/>
-                <path d="M0,18 Q14,6 28,18" fill="none" stroke="#c99e6b" stroke-opacity=".14" stroke-width=".7"/>
+              <pattern id="nacreInnerTex" width="360" height="350" patternUnits="userSpaceOnUse" patternTransform="scale(1 -1) translate(0 -350)">
+                <image href="./assets/nacre-shell.webp" x="0" y="0" width="360" height="350" preserveAspectRatio="xMidYMid slice"/>
               </pattern>
             </defs>
           </svg>
-          <span class="env-card-peek" aria-hidden="true">
-            <span class="env-card-frame">
-              <small>23 · 12 · 2026 · Goa</small>
-              <strong>${text(data.couple.first.split(' ')[0])} &amp; ${text(data.couple.second.split(' ')[0])}</strong>
-              <em>Quinta de Valadares</em>
-            </span>
-          </span>
           <span class="env-back" aria-hidden="true"></span>
           <span class="env-lining" aria-hidden="true">
-            <svg viewBox="0 0 400 294" preserveAspectRatio="none">
-              <rect x="6" y="6" width="388" height="282" rx="10" fill="url(#champagneSilk)"/>
-              <rect x="6" y="6" width="388" height="282" rx="10" fill="url(#silkMoire)" opacity=".75"/>
-              <rect x="14" y="14" width="372" height="266" rx="7" fill="none" stroke="url(#luxGold)" stroke-opacity=".7" stroke-width="1"/>
+            <svg viewBox="0 0 360 350" preserveAspectRatio="none">
+              <rect x="0" y="0" width="360" height="350" rx="4" fill="#efe4d7"/>
+              <rect x="0" y="0" width="360" height="350" rx="4" fill="url(#nacreTex)" opacity=".42"/>
             </svg>
           </span>
+          <span class="env-card-peek" aria-hidden="true">
+            <span class="env-card-frame">
+              <strong class="card-bride">${text(data.couple.first.split(' ')[0])}</strong>
+              <span class="card-weds">weds</span>
+              <strong class="card-groom">${text(data.couple.second.split(' ')[0])}</strong>
+              <span class="card-rule"></span>
+              <small class="card-label">Wedding Invitation</small>
+              <em class="card-date">23 · December · 2026</em>
+              <span class="card-venue">Quinta de Valadares · Goa</span>
+            </span>
+          </span>
           <span class="env-pocket" aria-hidden="true">
-            <svg viewBox="0 0 400 294" preserveAspectRatio="none">
-              <!-- Side crushed-velvet diamond flaps -->
-              <path d="M4,10 C4,5 8,3 14,3 L194,148 L14,291 C8,291 4,287 4,282 Z" fill="url(#velvetDiamondTex)"/>
-              <path d="M4,10 C4,5 8,3 14,3 L194,148 L14,291 C8,291 4,287 4,282 Z" fill="url(#velvetShadeL)" stroke="url(#luxGold)" stroke-opacity=".55" stroke-width=".9"/>
-              <path d="M396,10 C396,5 392,3 386,3 L206,148 L386,291 C392,291 396,287 396,282 Z" fill="url(#velvetDiamondTex)"/>
-              <path d="M396,10 C396,5 392,3 386,3 L206,148 L386,291 C392,291 396,287 396,282 Z" fill="url(#velvetShadeR)" stroke="url(#luxGold)" stroke-opacity=".55" stroke-width=".9"/>
-              <!-- Bottom tailored velvet pocket flap with fine antique-gold piping -->
-              <path d="M6,287 L176,142 Q200,124 224,142 L394,287 C392,291 386,292 380,292 L20,292 C14,292 8,291 6,287 Z" fill="url(#velvetDiamondTex)"/>
-              <path d="M6,287 L176,142 Q200,124 224,142 L394,287 C392,291 386,292 380,292 L20,292 C14,292 8,291 6,287 Z" fill="url(#velvetShadeBot)"/>
-              <path d="M10,285 L176,143 Q200,125 224,143 L390,285" fill="none" stroke="url(#luxGold)" stroke-width="1.2" stroke-opacity=".85"/>
+            <svg viewBox="0 0 360 350" preserveAspectRatio="none">
+              <!-- Left & right nacre flaps -->
+              <path d="M0,0 L180,180 L0,350 Z" fill="url(#nacreTex)"/>
+              <path d="M0,0 L180,180 L0,350 Z" fill="url(#nacreShadeL)"/>
+              <path d="M360,0 L180,180 L360,350 Z" fill="url(#nacreTex)"/>
+              <path d="M360,0 L180,180 L360,350 Z" fill="url(#nacreShadeR)"/>
+              <!-- Bottom nacre pocket forming deep V with the oval wax seal -->
+              <path d="M0,350 L156,184 Q180,158 204,184 L360,350 Z" fill="url(#nacreTex)"/>
+              <path d="M0,350 L156,184 Q180,158 204,184 L360,350 Z" fill="url(#nacreShadeBot)"/>
+              <path d="M0,350 L156,184 Q180,158 204,184 L360,350" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="1"/>
             </svg>
           </span>
           <span class="env-flap-top" aria-hidden="true">
             <span class="env-flap-face env-flap-front">
-              <svg viewBox="0 0 400 294" preserveAspectRatio="none">
-                <path d="M8,5 C8,3 14,2 20,2 L380,2 C386,2 392,3 392,5 C376,60 318,100 200,178 C82,100 24,60 8,5 Z" fill="url(#velvetDiamondTop)"/>
-                <path d="M8,5 C8,3 14,2 20,2 L380,2 C386,2 392,3 392,5 C376,60 318,100 200,178 C82,100 24,60 8,5 Z" fill="url(#velvetShadeTop)"/>
-                <path d="M10,7 C26,59 84,99 200,175 C316,99 374,59 390,7" fill="none" stroke="url(#luxGold)" stroke-width="1.35" stroke-opacity=".9"/>
+              <svg viewBox="0 0 360 350" preserveAspectRatio="none">
+                <path d="M0,0 L360,0 L198,214 Q180,236 162,214 Z" fill="url(#nacreTopTex)"/>
+                <path d="M0,0 L360,0 L198,214 Q180,236 162,214 Z" fill="url(#nacreShadeTop)"/>
+                <path d="M1,1 L162,214 Q180,236 198,214 L359,1" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="1"/>
               </svg>
-              <span class="env-click-note">Click to open</span>
             </span>
             <span class="env-flap-face env-flap-back">
-              <svg viewBox="0 0 400 294" preserveAspectRatio="none">
-                <path d="M8,5 C8,3 14,2 20,2 L380,2 C386,2 392,3 392,5 C376,60 318,100 200,178 C82,100 24,60 8,5 Z" fill="url(#champagneSilk)"/>
-                <path d="M8,5 C8,3 14,2 20,2 L380,2 C386,2 392,3 392,5 C376,60 318,100 200,178 C82,100 24,60 8,5 Z" fill="url(#silkMoire)" opacity=".8"/>
-                <path d="M13,9 C29,59 86,98 200,172 C314,98 371,59 387,9" fill="none" stroke="url(#luxGold)" stroke-width="1.2"/>
+              <svg viewBox="0 0 360 350" preserveAspectRatio="none">
+                <path d="M0,0 L360,0 L198,214 Q180,236 162,214 Z" fill="url(#nacreInnerTex)"/>
+                <path d="M0,0 L360,0 L198,214 Q180,236 162,214 Z" fill="#fffaf3" fill-opacity=".18"/>
+                <path d="M1,1 L162,214 Q180,236 198,214 L359,1" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="1"/>
               </svg>
             </span>
           </span>
-          <span class="env-glint" aria-hidden="true"></span>
           <span class="wax-seal" id="wax-seal" aria-hidden="true">
-            <img src="./assets/wax-seal.webp" alt="">
+            <svg viewBox="0 0 80 108" aria-hidden="true">
+              <defs>
+                <radialGradient id="pearlWaxOuter" cx="34%" cy="28%" r="72%">
+                  <stop offset="0%" stop-color="#fcf7f0"/>
+                  <stop offset="48%" stop-color="#e5d5c3"/>
+                  <stop offset="85%" stop-color="#cbb49d"/>
+                  <stop offset="100%" stop-color="#b49a80"/>
+                </radialGradient>
+                <radialGradient id="pearlWaxInner" cx="44%" cy="40%" r="64%">
+                  <stop offset="0%" stop-color="#efe3d6"/>
+                  <stop offset="72%" stop-color="#d8c3ae"/>
+                  <stop offset="100%" stop-color="#bfa68d"/>
+                </radialGradient>
+              </defs>
+              <ellipse cx="40" cy="54" rx="36" ry="50" fill="url(#pearlWaxOuter)" stroke="#fffaf3" stroke-opacity=".75" stroke-width="1"/>
+              <ellipse cx="40" cy="54" rx="28" ry="41" fill="url(#pearlWaxInner)" stroke="#b3987d" stroke-opacity=".55" stroke-width="1.1"/>
+              <ellipse cx="40" cy="54" rx="26.5" ry="39.5" fill="none" stroke="#fffaf3" stroke-opacity=".45" stroke-width=".7"/>
+              <!-- Top & bottom 4-point star accents matching the reference seal -->
+              <path d="M40,21 L41.5,25.5 L46,27 L41.5,28.5 L40,33 L38.5,28.5 L34,27 L38.5,25.5 Z" fill="#9e846a" opacity=".7"/>
+              <path d="M40,75 L41.5,79.5 L46,81 L41.5,82.5 L40,87 L38.5,82.5 L34,81 L38.5,79.5 Z" fill="#9e846a" opacity=".7"/>
+            </svg>
+            <span class="seal-monogram">L<em>&amp;</em>S</span>
           </span>
         </button>
-        <p class="env-subhint">Tap the wax seal to open your invitation</p>
+        <p class="env-subhint">Tap to open</p>
       </div>
       <button class="skip-opening" id="skip" hidden>Skip opening</button>
     </div>
@@ -260,12 +267,9 @@
     }
     if (reduced.matches) { finishOpening(); return; }
     $('skip').hidden = false;
-    $('entrance').classList.add('unsealing');
-    const sealRect = $('wax-seal')?.getBoundingClientRect();
-    if (sealRect) fx.burst(sealRect.left + sealRect.width / 2, sealRect.top + sealRect.height / 2, 28, ['pearl', 'spark']);
-    unsealTimer = setTimeout(() => $('entrance').classList.add('opening'), 420);
-    cardTimer = setTimeout(() => $('entrance').classList.add('card-rising'), 1050);
-    openingTimer = setTimeout(finishOpening, 2350);
+    $('entrance').classList.add('opening');
+    cardTimer = setTimeout(() => $('entrance').classList.add('card-rising'), 420);
+    openingTimer = setTimeout(finishOpening, 3000);
   }
   $('open').addEventListener('click', openInvitation);
   $('skip').addEventListener('click', finishOpening);
