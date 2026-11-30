@@ -27,30 +27,24 @@
         <button class="petal-envelope" id="open" aria-label="Open the wedding invitation">
           <svg class="env-defs" width="0" height="0" aria-hidden="true" focusable="false">
             <defs>
-              <linearGradient id="nacreShadeL" x1="0" y1="0" x2="1" y2="0">
-                <stop offset="0%" stop-color="#f7efe6" stop-opacity=".06"/>
-                <stop offset="82%" stop-color="#6e543c" stop-opacity=".14"/>
-                <stop offset="100%" stop-color="#4e3824" stop-opacity=".28"/>
-              </linearGradient>
-              <linearGradient id="nacreShadeR" x1="1" y1="0" x2="0" y2="0">
-                <stop offset="0%" stop-color="#f7efe6" stop-opacity=".06"/>
-                <stop offset="82%" stop-color="#6e543c" stop-opacity=".14"/>
-                <stop offset="100%" stop-color="#4e3824" stop-opacity=".28"/>
-              </linearGradient>
               <linearGradient id="nacreShadeTop" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity=".12"/>
-                <stop offset="76%" stop-color="#7d6146" stop-opacity=".05"/>
-                <stop offset="100%" stop-color="#5a432d" stop-opacity=".22"/>
+                <stop offset="0%" stop-color="#ffffff" stop-opacity=".14"/>
+                <stop offset="76%" stop-color="#8b6f54" stop-opacity=".04"/>
+                <stop offset="100%" stop-color="#5c4530" stop-opacity=".24"/>
               </linearGradient>
-              <linearGradient id="nacreShadeBot" x1="0" y1="1" x2="0" y2="0">
-                <stop offset="0%" stop-color="#6e543c" stop-opacity=".12"/>
-                <stop offset="75%" stop-color="#8b6f54" stop-opacity=".04"/>
-                <stop offset="100%" stop-color="#ffffff" stop-opacity=".16"/>
+              <linearGradient id="nacreShadePocket" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity=".06"/>
+                <stop offset="65%" stop-color="#8b6f54" stop-opacity=".08"/>
+                <stop offset="100%" stop-color="#5c4530" stop-opacity=".18"/>
+              </linearGradient>
+              <linearGradient id="nacreBackTint" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff" stop-opacity=".18"/>
+                <stop offset="100%" stop-color="#e9d8c6" stop-opacity=".24"/>
               </linearGradient>
               <pattern id="nacreTex" width="360" height="350" patternUnits="userSpaceOnUse">
                 <image href="./assets/nacre-shell.webp" x="0" y="0" width="360" height="350" preserveAspectRatio="xMidYMid slice"/>
               </pattern>
-              <pattern id="nacreTopTex" width="360" height="350" patternUnits="userSpaceOnUse" patternTransform="translate(14 -12)">
+              <pattern id="nacreTopTex" width="360" height="350" patternUnits="userSpaceOnUse" patternTransform="translate(10 -8)">
                 <image href="./assets/nacre-shell.webp" x="0" y="0" width="360" height="350" preserveAspectRatio="xMidYMid slice"/>
               </pattern>
               <pattern id="nacreInnerTex" width="360" height="350" patternUnits="userSpaceOnUse" patternTransform="scale(1 -1) translate(0 -350)">
@@ -61,16 +55,14 @@
           <span class="env-back" aria-hidden="true"></span>
           <span class="env-lining" aria-hidden="true">
             <svg viewBox="0 0 360 350" preserveAspectRatio="none">
-              <rect x="0" y="0" width="360" height="350" rx="4" fill="#efe4d7"/>
-              <rect x="0" y="0" width="360" height="350" rx="4" fill="url(#nacreTex)" opacity=".42"/>
+              <rect x="0" y="0" width="360" height="350" rx="3" fill="#efe4d7"/>
+              <rect x="0" y="0" width="360" height="350" rx="3" fill="url(#nacreTex)" opacity=".35"/>
             </svg>
           </span>
           <span class="env-card-peek" aria-hidden="true">
             <span class="env-card-frame">
-              <strong class="card-bride">${text(data.couple.first.split(' ')[0])}</strong>
-              <span class="card-weds">weds</span>
-              <strong class="card-groom">${text(data.couple.second.split(' ')[0])}</strong>
-              <span class="card-rule"></span>
+              <strong class="card-names">${text(data.couple.first.split(' ')[0])}<span class="card-weds">weds</span>${text(data.couple.second.split(' ')[0])}</strong>
+              <span class="card-ornament" aria-hidden="true">✦</span>
               <small class="card-label">Wedding Invitation</small>
               <em class="card-date">23 · December · 2026</em>
               <span class="card-venue">Quinta de Valadares · Goa</span>
@@ -78,15 +70,10 @@
           </span>
           <span class="env-pocket" aria-hidden="true">
             <svg viewBox="0 0 360 350" preserveAspectRatio="none">
-              <!-- Left & right nacre flaps -->
-              <path d="M0,0 L180,180 L0,350 Z" fill="url(#nacreTex)"/>
-              <path d="M0,0 L180,180 L0,350 Z" fill="url(#nacreShadeL)"/>
-              <path d="M360,0 L180,180 L360,350 Z" fill="url(#nacreTex)"/>
-              <path d="M360,0 L180,180 L360,350 Z" fill="url(#nacreShadeR)"/>
-              <!-- Bottom nacre pocket forming deep V with the oval wax seal -->
-              <path d="M0,350 L156,184 Q180,158 204,184 L360,350 Z" fill="url(#nacreTex)"/>
-              <path d="M0,350 L156,184 Q180,158 204,184 L360,350 Z" fill="url(#nacreShadeBot)"/>
-              <path d="M0,350 L156,184 Q180,158 204,184 L360,350" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="1"/>
+              <!-- Single continuous deep V-cut mother-of-pearl front pocket matching the video -->
+              <path d="M0,44 L166,246 Q180,264 194,246 L360,44 L360,350 L0,350 Z" fill="url(#nacreTex)"/>
+              <path d="M0,44 L166,246 Q180,264 194,246 L360,44 L360,350 L0,350 Z" fill="url(#nacreShadePocket)"/>
+              <path d="M0,44 L166,246 Q180,264 194,246 L360,44" fill="none" stroke="#ffffff" stroke-opacity=".62" stroke-width="1.2"/>
             </svg>
           </span>
           <span class="env-flap-top" aria-hidden="true">
@@ -94,14 +81,14 @@
               <svg viewBox="0 0 360 350" preserveAspectRatio="none">
                 <path d="M0,0 L360,0 L198,214 Q180,236 162,214 Z" fill="url(#nacreTopTex)"/>
                 <path d="M0,0 L360,0 L198,214 Q180,236 162,214 Z" fill="url(#nacreShadeTop)"/>
-                <path d="M1,1 L162,214 Q180,236 198,214 L359,1" fill="none" stroke="#ffffff" stroke-opacity=".55" stroke-width="1"/>
+                <path d="M1,1 L162,214 Q180,236 198,214 L359,1" fill="none" stroke="#ffffff" stroke-opacity=".62" stroke-width="1.2"/>
               </svg>
             </span>
             <span class="env-flap-face env-flap-back">
               <svg viewBox="0 0 360 350" preserveAspectRatio="none">
                 <path d="M0,0 L360,0 L198,214 Q180,236 162,214 Z" fill="url(#nacreInnerTex)"/>
-                <path d="M0,0 L360,0 L198,214 Q180,236 162,214 Z" fill="#fffaf3" fill-opacity=".18"/>
-                <path d="M1,1 L162,214 Q180,236 198,214 L359,1" fill="none" stroke="#ffffff" stroke-opacity=".6" stroke-width="1"/>
+                <path d="M0,0 L360,0 L198,214 Q180,236 162,214 Z" fill="url(#nacreBackTint)"/>
+                <path d="M1,1 L162,214 Q180,236 198,214 L359,1" fill="none" stroke="#ffffff" stroke-opacity=".68" stroke-width="1.2"/>
               </svg>
             </span>
           </span>
@@ -268,8 +255,8 @@
     if (reduced.matches) { finishOpening(); return; }
     $('skip').hidden = false;
     $('entrance').classList.add('opening');
-    cardTimer = setTimeout(() => $('entrance').classList.add('card-rising'), 420);
-    openingTimer = setTimeout(finishOpening, 3000);
+    cardTimer = setTimeout(() => $('entrance').classList.add('card-rising'), 360);
+    openingTimer = setTimeout(finishOpening, 3800);
   }
   $('open').addEventListener('click', openInvitation);
   $('skip').addEventListener('click', finishOpening);
