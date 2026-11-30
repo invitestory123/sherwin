@@ -177,52 +177,49 @@ body{font-size:20px;line-height:1.65}.names{font-size:clamp(64px,15vw,88px);line
 
 .motion-paused .tower-hint,.motion-paused .meter .fill:after{animation:none!important}
 
-/* Mother-of-pearl scalloped envelope on draped champagne silk (Nácar-style opening). */
+/* Photorealistic mother-of-pearl envelope on draped champagne silk (DYZYHNTNyD1 style). */
 .theme-twilight-luxe .entrance{background:#eadccf url(../assets/pearl-silk-bg.jpg) center/cover no-repeat;color:#4e3a28}
-.theme-twilight-luxe .entrance:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 48%,transparent 42%,rgba(74,53,34,.18) 100%)}
+.theme-twilight-luxe .entrance:before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle at 50% 48%,transparent 42%,rgba(74,53,34,.16) 100%)}
 .env-stage{position:relative;width:min(92vw,440px);padding:20px 12px;text-align:center;display:flex;flex-direction:column;align-items:center}
 
-.petal-envelope{position:relative;width:min(80vw,344px);aspect-ratio:360/350;border:0;padding:0;background:transparent;perspective:1600px;transform-style:preserve-3d;filter:drop-shadow(0 22px 34px rgba(84,60,38,.28));transition:transform 1.25s cubic-bezier(.32,.8,.35,1)}
+.petal-envelope{position:relative;width:min(78vw,344px);aspect-ratio:1/1;border:0;padding:0;background:transparent;perspective:1600px;transform-style:preserve-3d;filter:drop-shadow(0 24px 36px rgba(84,60,38,.3));transition:transform 1.25s cubic-bezier(.32,.8,.35,1)}
 .petal-envelope:hover:not(:disabled){transform:translateY(-3px)}
-.petal-envelope:focus-visible{outline:2px solid #8c6a3c;outline-offset:10px;border-radius:6px}
-.env-defs{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
+.petal-envelope:focus-visible{outline:2px solid #8c6a3c;outline-offset:10px;border-radius:4px}
 
 .env-back,.env-lining,.env-pocket{position:absolute;inset:0;pointer-events:none}
-.env-back{border-radius:3px;background:#efe4d7;box-shadow:inset 0 0 24px rgba(110,82,54,.14)}
-.env-lining{z-index:1}
-.env-lining svg,.env-pocket svg,.env-flap-face svg{width:100%;height:100%;display:block}
+.env-back{border-radius:2px;background:#efe4d7}
+.env-lining{z-index:1;overflow:hidden;border-radius:2px}
+.env-lining img{width:100%;height:100%;display:block;object-fit:cover;opacity:.38}
 
-.env-card-peek{position:absolute;left:11%;right:11%;top:6%;bottom:10%;z-index:2;border-radius:2px;background:linear-gradient(180deg,#faf2e8 0%,#f1e4d4 100%);box-shadow:0 8px 22px rgba(84,60,38,.18);padding:10px;color:#523e2c;transform:translateY(8%);opacity:0;transition:transform 1.3s cubic-bezier(.22,.82,.32,1),opacity .45s ease;pointer-events:none}
-.env-card-frame{width:100%;height:100%;border:1px solid rgba(176,144,110,.32);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:12% 10px 0}
-.card-names{display:flex;flex-direction:column;align-items:center;font:400 clamp(26px,6.8vw,32px)/1.02 "Cormorant Garamond",Georgia,serif;letter-spacing:.03em;color:#5a4534}
+.env-card-peek{position:absolute;left:11%;right:11%;top:6%;bottom:12%;z-index:2;border-radius:2px;background:linear-gradient(180deg,#faf2e8 0%,#f1e4d4 100%);box-shadow:0 8px 22px rgba(84,60,38,.18);padding:10px;color:#523e2c;transform:translateY(8%);opacity:0;transition:transform 1.3s cubic-bezier(.22,.82,.32,1),opacity .45s ease;pointer-events:none}
+.env-card-frame{width:100%;height:100%;border:1px solid rgba(176,144,110,.32);display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:10% 10px 0}
+.card-names{display:flex;flex-direction:column;align-items:center;font:400 clamp(25px,6.5vw,32px)/1.02 "Cormorant Garamond",Georgia,serif;letter-spacing:.03em;color:#5a4534}
 .card-weds{margin:4px 0 3px;font:500 9.5px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.36em;text-transform:uppercase;color:#8c725a}
-.card-ornament{margin:10px 0 8px;font-size:11px;color:#b29375;letter-spacing:.3em;display:inline-flex;align-items:center;gap:10px}
+.card-ornament{margin:9px 0 7px;font-size:11px;color:#b29375;letter-spacing:.3em;display:inline-flex;align-items:center;gap:10px}
 .card-ornament:before,.card-ornament:after{content:"";width:22px;height:1px;background:rgba(176,144,110,.45)}
 .card-label{font-size:9.5px;letter-spacing:.26em;text-transform:uppercase;color:#6e5742;font-weight:600}
 .card-date{margin-top:4px;font-size:10px;font-style:normal;letter-spacing:.2em;text-transform:uppercase;color:#8c725a}
 .card-venue{margin-top:4px;font-size:9px;letter-spacing:.14em;text-transform:uppercase;color:#9b836b}
 
-.env-pocket{z-index:4;filter:drop-shadow(0 -2px 8px rgba(88,63,40,.16))}
+.env-pocket{z-index:4;overflow:hidden;border-radius:2px;clip-path:polygon(0% 7.5%,50% 55.5%,100% 7.5%,100% 100%,0% 100%);filter:drop-shadow(0 -2px 8px rgba(88,63,40,.18))}
+.env-pocket img,.env-flap-face img{width:100%;height:100%;display:block;object-fit:cover}
 
-.env-flap-top{position:absolute;inset:0;z-index:5;pointer-events:none;transform-origin:top center;transform-style:preserve-3d;transition:transform 1.25s cubic-bezier(.32,.82,.36,1),filter .6s ease,z-index 0s linear .38s;filter:drop-shadow(0 8px 14px rgba(84,60,38,.22))}
-.env-flap-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden}
+.env-flap-top{position:absolute;inset:0;z-index:5;pointer-events:none;transform-origin:top center;transform-style:preserve-3d;transition:transform 1.25s cubic-bezier(.32,.82,.36,1),filter .6s ease,z-index 0s linear .38s;filter:drop-shadow(0 8px 14px rgba(84,60,38,.2))}
+.env-flap-face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;clip-path:polygon(0% 0%,100% 0%,100% 7.5%,50% 55.5%,0% 7.5%);overflow:hidden}
 .env-flap-back{transform:rotateX(180deg)}
+.env-flap-back img{transform:scaleY(-1);filter:brightness(1.04)}
 
-.wax-seal{position:absolute;left:50%;top:62%;width:58px;height:78px;transform:translate(-50%,-50%);z-index:6;display:grid;place-items:center;pointer-events:none;transition:top 1.2s cubic-bezier(.32,.82,.36,1),transform .5s ease}
-.wax-seal svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 10px rgba(88,63,40,.32))}
-.seal-monogram{position:absolute;font:500 15px/1 "Cormorant Garamond",Georgia,serif;letter-spacing:.03em;color:#8a7056;text-shadow:0 1px 0 rgba(255,250,243,.6)}
-.seal-monogram em{font-style:italic;font-size:11px;margin:0 1px}
+.wax-seal{position:absolute;left:50%;top:55.5%;width:20.2%;aspect-ratio:116/150;transform:translate(-50%,-50%);z-index:6;display:block;pointer-events:none}
+.wax-seal img{width:100%;height:100%;display:block;object-fit:contain;filter:drop-shadow(0 4px 10px rgba(84,60,38,.26))}
 
 .env-subhint{margin:22px 0 0;font-size:11px;letter-spacing:.26em;text-transform:uppercase;color:#6e5742;opacity:.85;transition:opacity .35s ease}
 
-/* Video-accurate opening: top flap unfolds up, seal settles at V-pocket base, cream card rises inside the pocket */
+/* Exact opening motion: top V-flap unfolds upward, seal stays on pocket, cream card rises into frame */
 .entrance.opening .env-subhint{opacity:0}
 .entrance.opening .petal-envelope{transform:translateY(22%)}
 .entrance.opening .env-flap-top{transform:rotateX(178deg);z-index:1;filter:drop-shadow(0 -2px 6px rgba(84,60,38,.12))}
-.entrance.opening .wax-seal{top:74%}
 .entrance.opening .env-card-peek{opacity:1}
 
-.entrance.card-rising .env-card-peek{transform:translateY(-14%);box-shadow:0 10px 26px rgba(84,60,38,.2)}
+.entrance.card-rising .env-card-peek{transform:translateY(-22%);box-shadow:0 10px 26px rgba(84,60,38,.2)}
 
 .theme-twilight-luxe .entrance.leaving{opacity:0;transition:opacity .9s ease}
-@media(max-width:380px){.wax-seal{width:50px;height:68px}.seal-monogram{font-size:13px}}

@@ -25,39 +25,9 @@
     <div class="entrance" id="entrance">
       <div class="env-stage">
         <button class="petal-envelope" id="open" aria-label="Open the wedding invitation">
-          <svg class="env-defs" width="0" height="0" aria-hidden="true" focusable="false">
-            <defs>
-              <linearGradient id="nacreShadeTop" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity=".14"/>
-                <stop offset="76%" stop-color="#8b6f54" stop-opacity=".04"/>
-                <stop offset="100%" stop-color="#5c4530" stop-opacity=".24"/>
-              </linearGradient>
-              <linearGradient id="nacreShadePocket" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity=".06"/>
-                <stop offset="65%" stop-color="#8b6f54" stop-opacity=".08"/>
-                <stop offset="100%" stop-color="#5c4530" stop-opacity=".18"/>
-              </linearGradient>
-              <linearGradient id="nacreBackTint" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#ffffff" stop-opacity=".18"/>
-                <stop offset="100%" stop-color="#e9d8c6" stop-opacity=".24"/>
-              </linearGradient>
-              <pattern id="nacreTex" width="360" height="350" patternUnits="userSpaceOnUse">
-                <image href="./assets/nacre-shell.webp" x="0" y="0" width="360" height="350" preserveAspectRatio="xMidYMid slice"/>
-              </pattern>
-              <pattern id="nacreTopTex" width="360" height="350" patternUnits="userSpaceOnUse" patternTransform="translate(10 -8)">
-                <image href="./assets/nacre-shell.webp" x="0" y="0" width="360" height="350" preserveAspectRatio="xMidYMid slice"/>
-              </pattern>
-              <pattern id="nacreInnerTex" width="360" height="350" patternUnits="userSpaceOnUse" patternTransform="scale(1 -1) translate(0 -350)">
-                <image href="./assets/nacre-shell.webp" x="0" y="0" width="360" height="350" preserveAspectRatio="xMidYMid slice"/>
-              </pattern>
-            </defs>
-          </svg>
           <span class="env-back" aria-hidden="true"></span>
           <span class="env-lining" aria-hidden="true">
-            <svg viewBox="0 0 360 350" preserveAspectRatio="none">
-              <rect x="0" y="0" width="360" height="350" rx="3" fill="#efe4d7"/>
-              <rect x="0" y="0" width="360" height="350" rx="3" fill="url(#nacreTex)" opacity=".35"/>
-            </svg>
+            <img src="./assets/nacre-flap.jpg" alt="">
           </span>
           <span class="env-card-peek" aria-hidden="true">
             <span class="env-card-frame">
@@ -69,52 +39,18 @@
             </span>
           </span>
           <span class="env-pocket" aria-hidden="true">
-            <svg viewBox="0 0 360 350" preserveAspectRatio="none">
-              <!-- Single continuous deep V-cut mother-of-pearl front pocket matching the video -->
-              <path d="M0,44 L166,246 Q180,264 194,246 L360,44 L360,350 L0,350 Z" fill="url(#nacreTex)"/>
-              <path d="M0,44 L166,246 Q180,264 194,246 L360,44 L360,350 L0,350 Z" fill="url(#nacreShadePocket)"/>
-              <path d="M0,44 L166,246 Q180,264 194,246 L360,44" fill="none" stroke="#ffffff" stroke-opacity=".62" stroke-width="1.2"/>
-            </svg>
+            <img src="./assets/nacre-env-closed.jpg" alt="">
           </span>
           <span class="env-flap-top" aria-hidden="true">
             <span class="env-flap-face env-flap-front">
-              <svg viewBox="0 0 360 350" preserveAspectRatio="none">
-                <path d="M0,0 L360,0 L198,214 Q180,236 162,214 Z" fill="url(#nacreTopTex)"/>
-                <path d="M0,0 L360,0 L198,214 Q180,236 162,214 Z" fill="url(#nacreShadeTop)"/>
-                <path d="M1,1 L162,214 Q180,236 198,214 L359,1" fill="none" stroke="#ffffff" stroke-opacity=".62" stroke-width="1.2"/>
-              </svg>
+              <img src="./assets/nacre-flap.jpg" alt="">
             </span>
             <span class="env-flap-face env-flap-back">
-              <svg viewBox="0 0 360 350" preserveAspectRatio="none">
-                <path d="M0,0 L360,0 L198,214 Q180,236 162,214 Z" fill="url(#nacreInnerTex)"/>
-                <path d="M0,0 L360,0 L198,214 Q180,236 162,214 Z" fill="url(#nacreBackTint)"/>
-                <path d="M1,1 L162,214 Q180,236 198,214 L359,1" fill="none" stroke="#ffffff" stroke-opacity=".68" stroke-width="1.2"/>
-              </svg>
+              <img src="./assets/nacre-flap.jpg" alt="">
             </span>
           </span>
           <span class="wax-seal" id="wax-seal" aria-hidden="true">
-            <svg viewBox="0 0 80 108" aria-hidden="true">
-              <defs>
-                <radialGradient id="pearlWaxOuter" cx="34%" cy="28%" r="72%">
-                  <stop offset="0%" stop-color="#fcf7f0"/>
-                  <stop offset="48%" stop-color="#e5d5c3"/>
-                  <stop offset="85%" stop-color="#cbb49d"/>
-                  <stop offset="100%" stop-color="#b49a80"/>
-                </radialGradient>
-                <radialGradient id="pearlWaxInner" cx="44%" cy="40%" r="64%">
-                  <stop offset="0%" stop-color="#efe3d6"/>
-                  <stop offset="72%" stop-color="#d8c3ae"/>
-                  <stop offset="100%" stop-color="#bfa68d"/>
-                </radialGradient>
-              </defs>
-              <ellipse cx="40" cy="54" rx="36" ry="50" fill="url(#pearlWaxOuter)" stroke="#fffaf3" stroke-opacity=".75" stroke-width="1"/>
-              <ellipse cx="40" cy="54" rx="28" ry="41" fill="url(#pearlWaxInner)" stroke="#b3987d" stroke-opacity=".55" stroke-width="1.1"/>
-              <ellipse cx="40" cy="54" rx="26.5" ry="39.5" fill="none" stroke="#fffaf3" stroke-opacity=".45" stroke-width=".7"/>
-              <!-- Top & bottom 4-point star accents matching the reference seal -->
-              <path d="M40,21 L41.5,25.5 L46,27 L41.5,28.5 L40,33 L38.5,28.5 L34,27 L38.5,25.5 Z" fill="#9e846a" opacity=".7"/>
-              <path d="M40,75 L41.5,79.5 L46,81 L41.5,82.5 L40,87 L38.5,82.5 L34,81 L38.5,79.5 Z" fill="#9e846a" opacity=".7"/>
-            </svg>
-            <span class="seal-monogram">L<em>&amp;</em>S</span>
+            <img src="./assets/nacre-seal.webp" alt="">
           </span>
         </button>
         <p class="env-subhint">Tap to open</p>
