@@ -48,8 +48,8 @@ window.WEDDING_DATA = {
     "deadline": ""
   },
   "media": {
-    "openingVideo": "",
-    "openingPoster": "",
+    "openingVideo": "./media/opening.mp4",
+    "openingPoster": "./media/opening-poster.webp",
     "heroVideo": "./media/hero.mp4",
     "heroPoster": "./media/hero-poster.webp",
     "music": "./media/music.mp3",

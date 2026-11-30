@@ -23,38 +23,9 @@
   document.querySelector('#app').innerHTML = `
     <canvas id="fx" aria-hidden="true"></canvas>
     <div class="entrance" id="entrance">
-      <div class="env-stage">
-        <button class="petal-envelope" id="open" aria-label="Open the wedding invitation">
-          <span class="env-back" aria-hidden="true"></span>
-          <span class="env-lining" aria-hidden="true">
-            <img src="./assets/nacre-flap.jpg" alt="">
-          </span>
-          <span class="env-card-peek" aria-hidden="true">
-            <span class="env-card-frame">
-              <strong class="card-names">${text(data.couple.first.split(' ')[0])}<span class="card-weds">weds</span>${text(data.couple.second.split(' ')[0])}</strong>
-              <span class="card-ornament" aria-hidden="true">✦</span>
-              <small class="card-label">Wedding Invitation</small>
-              <em class="card-date">23 · December · 2026</em>
-              <span class="card-venue">Quinta de Valadares · Goa</span>
-            </span>
-          </span>
-          <span class="env-pocket" aria-hidden="true">
-            <img src="./assets/nacre-env-closed.jpg" alt="">
-          </span>
-          <span class="env-flap-top" aria-hidden="true">
-            <span class="env-flap-face env-flap-front">
-              <img src="./assets/nacre-flap.jpg" alt="">
-            </span>
-            <span class="env-flap-face env-flap-back">
-              <img src="./assets/nacre-flap.jpg" alt="">
-            </span>
-          </span>
-          <span class="wax-seal" id="wax-seal" aria-hidden="true">
-            <img src="./assets/nacre-seal.webp" alt="">
-          </span>
-        </button>
-        <p class="env-subhint">Tap to open</p>
-      </div>
+      <img class="envelope" src="${data.media.openingPoster ? text(safeURL(data.media.openingPoster)) : asset('envelope-first.webp')}" alt="" decoding="async">
+      <button class="open-invitation" id="open" aria-label="Open the wedding invitation"><span class="open-caption">${text(data.couple.first.split(' ')[0])} &amp; ${text(data.couple.second.split(' ')[0])}<small>Tap to open</small></span></button>
+      <video class="opening-video" id="opening-video" muted playsinline preload="none" hidden></video>
       <button class="skip-opening" id="skip" hidden>Skip opening</button>
     </div>
     <main class="invitation" id="invitation" inert>
@@ -133,7 +104,7 @@
 
   const $ = id => document.getElementById(id);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  const hero = $('hero-video'), audio = $('audio');
+  const opening = $('opening-video'), hero = $('hero-video'), audio = $('audio');
   let musicAttempted = false;
   let opened = false, openingTimer, unsealTimer, cardTimer, fadeTimer, statusTimer, observersStarted = false;
   let motionPaused = reduced.matches;
@@ -151,6 +122,11 @@
   }
   const notify = message => { $('status').textContent = message; $('status').hidden = false; clearTimeout(statusTimer); statusTimer = setTimeout(() => $('status').hidden = true, 4500); };
   const source = name => data.media[name] ? safeURL(data.media[name]) : '';
+  if (source('openingVideo')) {
+    opening.src = source('openingVideo');
+    if (source('openingPoster')) opening.poster = source('openingPoster');
+    opening.preload = 'auto';
+  }
   if (source('heroVideo')) { hero.src = source('heroVideo'); hero.poster = source('heroPoster') || asset('hero-first.webp'); }
   if (source('music')) { audio.src = source('music'); audio.volume = 0.35; }
   audio.addEventListener('error', () => { $('music').textContent = 'Play music'; $('music').setAttribute('aria-pressed', 'false'); if (opened) notify('Music could not be loaded. You can still enjoy the invitation.'); });
@@ -172,6 +148,7 @@
     if ($('entrance').classList.contains('leaving') || $('entrance').hidden) return;
     clearTimeout(openingTimer); clearTimeout(unsealTimer); clearTimeout(cardTimer);
     $('entrance').classList.add('leaving');
+    opening.pause();
     $('invitation').inert = false;
     document.body.classList.remove('locked');
     $('media-controls').hidden = false;
@@ -179,7 +156,7 @@
     $('music').hidden = !source('music');
     beginObservers();
     $('names').focus({ preventScroll: true });
-    fadeTimer = setTimeout(() => { $('entrance').hidden = true; }, reduced.matches ? 0 : 900);
+    fadeTimer = setTimeout(() => { $('entrance').hidden = true; opening.hidden = true; }, reduced.matches ? 0 : 900);
   }
   function openInvitation() {
     if (opened) return; opened = true; $('open').disabled = true;
@@ -191,16 +168,30 @@
     if (reduced.matches) { finishOpening(); return; }
     $('skip').hidden = false;
     $('entrance').classList.add('opening');
-    cardTimer = setTimeout(() => $('entrance').classList.add('card-rising'), 360);
-    openingTimer = setTimeout(finishOpening, 3800);
+    if (source('openingVideo')) {
+      opening.hidden = false;
+      opening.currentTime = 0;
+      opening.play().then(() => {
+        const waitMs = opening.duration && Number.isFinite(opening.duration) ? Math.ceil(opening.duration * 1000) + 1200 : 8000;
+        openingTimer = setTimeout(finishOpening, waitMs);
+      }).catch(() => {
+        opening.hidden = true;
+        openingTimer = setTimeout(finishOpening, 1600);
+      });
+    } else {
+      openingTimer = setTimeout(finishOpening, 1600);
+    }
   }
   $('open').addEventListener('click', openInvitation);
   $('skip').addEventListener('click', finishOpening);
+  opening.addEventListener('ended', finishOpening);
+  opening.addEventListener('error', () => { opening.hidden = true; if (opened) openingTimer = setTimeout(finishOpening, 1200); });
   hero.addEventListener('error', () => { hero.hidden = true; });
   $('reopen').addEventListener('click', () => {
     clearTimeout(fadeTimer); clearTimeout(openingTimer); clearTimeout(unsealTimer); clearTimeout(cardTimer);
     window.scrollTo({ top: 0, behavior: 'instant' });
     opened = false; ambience.setPaused(true);
+    opening.pause(); opening.currentTime = 0; opening.hidden = true;
     hero.pause(); hero.currentTime = 0;
     $('entrance').hidden = false;
     $('entrance').classList.remove('leaving', 'unsealing', 'opening', 'card-rising');
