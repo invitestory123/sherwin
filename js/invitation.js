@@ -25,7 +25,7 @@
     <div class="entrance" id="entrance">
       <img class="envelope" src="${data.media.openingPoster ? text(safeURL(data.media.openingPoster)) : asset('envelope-first.webp')}" alt="" decoding="async">
       <button class="open-invitation" id="open" aria-label="Open the wedding invitation"><span class="open-caption">${text(data.couple.first.split(' ')[0])} &amp; ${text(data.couple.second.split(' ')[0])}<small>Tap to open</small></span></button>
-      <video class="opening-video" id="opening-video" muted playsinline preload="none" hidden></video>
+      <video class="opening-video" id="opening-video" muted playsinline webkit-playsinline preload="auto" poster="${data.media.openingPoster ? text(safeURL(data.media.openingPoster)) : asset('envelope-first.webp')}"></video>
       <button class="skip-opening" id="skip" hidden>Skip opening</button>
     </div>
     <main class="invitation" id="invitation" inert>
@@ -105,8 +105,8 @@
   const $ = id => document.getElementById(id);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const opening = $('opening-video'), hero = $('hero-video'), audio = $('audio');
-  let musicAttempted = false;
-  let opened = false, openingTimer, unsealTimer, cardTimer, fadeTimer, statusTimer, observersStarted = false;
+  let musicAttempted = false, videoStarted = false;
+  let opened = false, openingTimer, unsealTimer, cardTimer, fadeTimer, skipTimer, statusTimer, observersStarted = false;
   let motionPaused = reduced.matches;
   const ambience = window.initInvitationMotion({ theme: data.theme, reduced });
   function syncMotion() {
@@ -126,6 +126,7 @@
     opening.src = source('openingVideo');
     if (source('openingPoster')) opening.poster = source('openingPoster');
     opening.preload = 'auto';
+    opening.load();
   }
   if (source('heroVideo')) { hero.src = source('heroVideo'); hero.poster = source('heroPoster') || asset('hero-first.webp'); }
   if (source('music')) { audio.src = source('music'); audio.volume = 0.35; }
@@ -144,11 +145,16 @@
     const timeline = new IntersectionObserver(entries => entries.forEach(entry => { if (entry.isIntersecting) { document.querySelectorAll('.timeline li').forEach(el => el.classList.remove('is-current')); entry.target.classList.add('is-current'); } }), { rootMargin: '-30% 0px -45% 0px' });
     document.querySelectorAll('.timeline li').forEach(el => timeline.observe(el));
   }
+  function armStallWatch(ms) {
+    clearTimeout(openingTimer);
+    openingTimer = setTimeout(finishOpening, ms);
+  }
   function finishOpening() {
     if ($('entrance').classList.contains('leaving') || $('entrance').hidden) return;
-    clearTimeout(openingTimer); clearTimeout(unsealTimer); clearTimeout(cardTimer);
+    clearTimeout(openingTimer); clearTimeout(unsealTimer); clearTimeout(cardTimer); clearTimeout(skipTimer);
     $('entrance').classList.add('leaving');
     opening.pause();
+    if (source('heroVideo') && !reduced.matches) { hero.preload = 'auto'; if (hero.readyState === 0) hero.load(); }
     $('invitation').inert = false;
     document.body.classList.remove('locked');
     $('media-controls').hidden = false;
@@ -156,52 +162,79 @@
     $('music').hidden = !source('music');
     beginObservers();
     $('names').focus({ preventScroll: true });
-    fadeTimer = setTimeout(() => { $('entrance').hidden = true; opening.hidden = true; }, reduced.matches ? 0 : 900);
+    fadeTimer = setTimeout(() => { $('entrance').hidden = true; $('entrance').classList.remove('video-playing'); }, reduced.matches ? 0 : 900);
   }
   function openInvitation() {
-    if (opened) return; opened = true; $('open').disabled = true;
-    if (source('heroVideo') && !reduced.matches) { hero.preload = 'auto'; hero.load(); }
+    if (opened) return; opened = true; videoStarted = false; $('open').disabled = true;
+    $('entrance').classList.add('opening');
+    // Delay revealing Skip slightly so an accidental double-tap to open cannot immediately skip the intro.
+    skipTimer = setTimeout(() => {
+      if (opened && !$('entrance').classList.contains('leaving')) $('skip').hidden = false;
+    }, 550);
+
+    // Trigger intro video synchronously within the user tap before starting background audio or hero preload.
+    if (source('openingVideo') && !opening.error) {
+      opening.muted = true;
+      opening.playsInline = true;
+      if (opening.readyState >= 1 && opening.currentTime > 0.1) opening.currentTime = 0;
+      armStallWatch(12000);
+      const p = opening.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          videoStarted = true;
+          $('entrance').classList.add('video-playing');
+          armStallWatch(7000);
+        }).catch(() => {
+          $('entrance').classList.remove('video-playing');
+          armStallWatch(2200);
+        });
+      }
+    } else {
+      armStallWatch(2200);
+    }
+
     if (source('music')) {
       $('media-controls').hidden = false; $('music').hidden = false;
       if (!musicAttempted) { musicAttempted = true; audio.play().then(() => { $('music').textContent = 'Pause music'; $('music').setAttribute('aria-pressed', 'true'); }).catch(() => { }); }
     }
-    if (reduced.matches) { finishOpening(); return; }
-    $('skip').hidden = false;
-    $('entrance').classList.add('opening');
-    if (source('openingVideo')) {
-      opening.hidden = false;
-      opening.currentTime = 0;
-      opening.play().then(() => {
-        const waitMs = opening.duration && Number.isFinite(opening.duration) ? Math.ceil(opening.duration * 1000) + 1200 : 8000;
-        openingTimer = setTimeout(finishOpening, waitMs);
-      }).catch(() => {
-        opening.hidden = true;
-        openingTimer = setTimeout(finishOpening, 1600);
-      });
-    } else {
-      openingTimer = setTimeout(finishOpening, 1600);
-    }
   }
   $('open').addEventListener('click', openInvitation);
   $('skip').addEventListener('click', finishOpening);
+  opening.addEventListener('playing', () => {
+    if (!opened || $('entrance').classList.contains('leaving')) return;
+    videoStarted = true;
+    $('entrance').classList.add('video-playing');
+    armStallWatch(5000);
+  });
+  opening.addEventListener('timeupdate', () => {
+    if (!opened || $('entrance').classList.contains('leaving')) return;
+    if (opening.currentTime > 0.05) {
+      videoStarted = true;
+      $('entrance').classList.add('video-playing');
+      armStallWatch(5000);
+    }
+  });
   opening.addEventListener('ended', finishOpening);
-  opening.addEventListener('error', () => { opening.hidden = true; if (opened) openingTimer = setTimeout(finishOpening, 1200); });
+  opening.addEventListener('error', () => {
+    $('entrance').classList.remove('video-playing');
+    if (opened && !videoStarted) armStallWatch(2000);
+  });
   hero.addEventListener('error', () => { hero.hidden = true; });
   $('reopen').addEventListener('click', () => {
-    clearTimeout(fadeTimer); clearTimeout(openingTimer); clearTimeout(unsealTimer); clearTimeout(cardTimer);
+    clearTimeout(fadeTimer); clearTimeout(openingTimer); clearTimeout(unsealTimer); clearTimeout(cardTimer); clearTimeout(skipTimer);
     window.scrollTo({ top: 0, behavior: 'instant' });
-    opened = false; ambience.setPaused(true);
-    opening.pause(); opening.currentTime = 0; opening.hidden = true;
-    hero.pause(); hero.currentTime = 0;
+    opened = false; videoStarted = false; ambience.setPaused(true);
+    opening.pause(); if (opening.readyState >= 1 && opening.currentTime > 0) opening.currentTime = 0;
+    hero.pause(); if (hero.readyState >= 1 && hero.currentTime > 0) hero.currentTime = 0;
     $('entrance').hidden = false;
-    $('entrance').classList.remove('leaving', 'unsealing', 'opening', 'card-rising');
+    $('entrance').classList.remove('leaving', 'unsealing', 'opening', 'card-rising', 'video-playing');
     $('open').disabled = false; $('skip').hidden = true;
     $('invitation').inert = true; $('media-controls').hidden = true;
     document.body.classList.add('locked'); $('open').focus();
   });
   $('music').addEventListener('click', async () => { if (audio.paused) { try { await audio.play(); $('music').textContent = 'Pause music'; $('music').setAttribute('aria-pressed', 'true'); } catch { notify('Music could not be played. Please try again.'); } } else { audio.pause(); $('music').textContent = 'Play music'; $('music').setAttribute('aria-pressed', 'false'); } });
   $('motion').addEventListener('click', () => { if (reduced.matches) return; motionPaused = !motionPaused; syncMotion(); });
-  reduced.addEventListener('change', event => { motionPaused = event.matches; if (event.matches && opened) finishOpening(); syncMotion(); });
+  reduced.addEventListener('change', event => { motionPaused = event.matches; syncMotion(); });
 
   /* --- Celebratory pearls & sparkles canvas for "Tap to raise a glass" --- */
   const fx = (() => {

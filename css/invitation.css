@@ -183,7 +183,8 @@ body{font-size:20px;line-height:1.65}.names{font-size:clamp(64px,15vw,88px);line
 .theme-twilight-luxe .entrance:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 48%,transparent 35%,rgba(74,53,34,.18) 100%);pointer-events:none}
 .theme-twilight-luxe .envelope,.theme-twilight-luxe .opening-video{width:min(100%,56.25vh,560px);height:100%;object-fit:cover;background:#eadccf;z-index:1;box-shadow:0 24px 80px rgba(72,53,36,.24)}
 .theme-twilight-luxe .open-invitation{z-index:2;width:min(100%,56.25vh,560px)}
-.theme-twilight-luxe .opening-video{z-index:2}
+.theme-twilight-luxe .opening-video{z-index:2;opacity:0;pointer-events:none;transition:opacity .2s ease}
+.theme-twilight-luxe .entrance.video-playing .opening-video{opacity:1;pointer-events:auto}
 .theme-twilight-luxe .skip-opening{z-index:3;background:rgba(72,53,36,.72);border-color:rgba(255,248,238,.55);color:#fffaf3}
 .theme-twilight-luxe .open-caption{bottom:max(6%,28px);padding:11px 26px;border-radius:999px;background:rgba(252,246,238,.9);border:1px solid rgba(154,122,86,.42);color:#523e2c;box-shadow:0 8px 26px rgba(72,53,36,.16);backdrop-filter:blur(8px);letter-spacing:.22em;font:500 11px/1.3 "Cormorant Garamond",Georgia,serif;transition:transform .3s ease,opacity .3s ease,background .25s ease}
 .theme-twilight-luxe .open-invitation:hover:not(:disabled) .open-caption{transform:translateY(-2px);background:rgba(255,250,244,.96)}
