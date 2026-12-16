@@ -177,17 +177,33 @@ body{font-size:20px;line-height:1.65}.names{font-size:clamp(64px,15vw,88px);line
 
 .motion-paused .tower-hint,.motion-paused .meter .fill:after{animation:none!important}
 
-/* Exact Full HD mother-of-pearl video entrance on champagne silk (DYZYHNTNyD1). */
-.theme-twilight-luxe .entrance{background:#eadccf;color:#4e3a28}
-.theme-twilight-luxe .entrance:before{content:"";position:absolute;inset:-40px;background:url("../media/opening-poster.webp") center/cover no-repeat;filter:blur(32px) brightness(.96) saturate(.92);transform:scale(1.06);opacity:.9;pointer-events:none}
-.theme-twilight-luxe .entrance:after{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 48%,transparent 35%,rgba(74,53,34,.18) 100%);pointer-events:none}
-.theme-twilight-luxe .envelope,.theme-twilight-luxe .opening-video{width:min(100%,56.25vh,560px);height:100%;object-fit:cover;background:#eadccf;z-index:1;box-shadow:0 24px 80px rgba(72,53,36,.24)}
-.theme-twilight-luxe .open-invitation{z-index:2;width:min(100%,56.25vh,560px)}
+/* Sisempre calla-lily pearl envelope intro (4lembi) with overlay reveal. */
+.theme-twilight-luxe .entrance{background:#0b0a09;color:#4a2740;user-select:none;transition:opacity 1.4s ease}
+.theme-twilight-luxe .ew-stage{position:relative;width:100%;height:100%;height:100svh;height:100dvh;overflow:hidden;background:#fbf9f7;--abw-w:100vw}
+@media(min-width:760px){.theme-twilight-luxe .ew-stage{width:auto;height:min(94svh,900px);aspect-ratio:9/16;border-radius:26px;box-shadow:0 30px 90px rgba(0,0,0,.55);--abw-w:min(52.875svh,506px)}}
+.theme-twilight-luxe .envelope,.theme-twilight-luxe .opening-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#fbf9f7;z-index:1;box-shadow:none}
 .theme-twilight-luxe .opening-video{z-index:2;opacity:0;pointer-events:none;transition:opacity .2s ease}
 .theme-twilight-luxe .entrance.video-playing .opening-video{opacity:1;pointer-events:auto}
-.theme-twilight-luxe .skip-opening{z-index:3;background:rgba(72,53,36,.72);border-color:rgba(255,248,238,.55);color:#fffaf3}
-.theme-twilight-luxe .open-caption{bottom:max(6%,28px);padding:11px 26px;border-radius:999px;background:rgba(252,246,238,.9);border:1px solid rgba(154,122,86,.42);color:#523e2c;box-shadow:0 8px 26px rgba(72,53,36,.16);backdrop-filter:blur(8px);letter-spacing:.22em;font:500 11px/1.3 "Cormorant Garamond",Georgia,serif;transition:transform .3s ease,opacity .3s ease,background .25s ease}
-.theme-twilight-luxe .open-invitation:hover:not(:disabled) .open-caption{transform:translateY(-2px);background:rgba(255,250,244,.96)}
-.theme-twilight-luxe .open-caption small{font-size:9px;letter-spacing:.26em;opacity:.85;margin-top:3px}
+.theme-twilight-luxe .ew-scrim{position:absolute;left:0;right:0;bottom:0;height:38%;z-index:3;pointer-events:none;background:linear-gradient(180deg,rgba(20,12,10,0) 0%,rgba(20,12,10,.28) 60%,rgba(20,12,10,.5) 100%);transition:opacity .4s ease}
+.theme-twilight-luxe .open-invitation{position:absolute;inset:0;width:100%;height:100%;padding:0;display:block;z-index:4}
+.theme-twilight-luxe .ew-hint{position:absolute;top:clamp(34px,7vh,76px);left:0;right:0;padding:0 6%;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;pointer-events:none;transition:opacity .4s ease}
+.theme-twilight-luxe .ew-hint-names{color:#4a2740;text-shadow:0 0 1px #fbf8f5,0 0 3px #fbf8f5cc;max-width:100%;line-height:1.05;font-size:min(calc(var(--abw-w) * .0868),56px)}
+.theme-twilight-luxe .abw-ew-names{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:500;letter-spacing:0;display:inline-flex;align-items:center;gap:.3em}
+.theme-twilight-luxe .ew-hint .abw-ew-names{white-space:nowrap}
+.theme-twilight-luxe .ew-sprig{display:inline-flex}
+.theme-twilight-luxe .abw-ew-names svg{width:1.1em;height:.44em;flex:0 0 auto}
+.theme-twilight-luxe .abw-ew-names path{fill:none;stroke:#6b5473;stroke-width:1.3;stroke-linecap:round}
+.theme-twilight-luxe .ew-hint-tap{display:inline-block;font-family:"Cormorant Garamond",Georgia,"Times New Roman",serif;font-style:italic;font-size:clamp(15px,4vw,19px);letter-spacing:.02em;padding:9px 22px;color:#4a2740;border:1px solid #4a274066;border-radius:999px;background:#fbf8f5a6;backdrop-filter:blur(2px);animation:ewTapPulse 1.9s ease-in-out infinite;transition:transform .25s ease,background .25s ease}
+.theme-twilight-luxe .open-invitation:hover:not(:disabled) .ew-hint-tap{background:rgba(251,248,245,.88)}
+.theme-twilight-luxe .entrance.opening .ew-scrim,.theme-twilight-luxe .entrance.opening .ew-hint{opacity:0}
+.theme-twilight-luxe .ew-scene-layer{position:absolute;inset:0;z-index:5;display:grid;place-items:center;padding:0 8% 24vh;text-align:center;pointer-events:none;animation:ewCardIn 1s ease both}
+.theme-twilight-luxe .ew-scene-text{max-width:100%}
+.theme-twilight-luxe .ew-scene-text .abw-ew-names{flex-direction:column;gap:.1em;line-height:1;font-size:min(calc(var(--abw-w) * .15),84px)}
+.theme-twilight-luxe .ew-scene-text .abw-ew-names svg{width:.9em;height:.36em}
+.theme-twilight-luxe .ew-scene-text>div:first-child{color:#2a1e2b;text-shadow:0 0 18px rgba(255,250,240,.95),0 0 4px rgba(255,250,240,.9)}
+.theme-twilight-luxe .ew-scene-date{margin-top:16px;font:500 clamp(12px,3vw,16px)/1.3 "Cormorant Garamond",Georgia,serif;letter-spacing:.36em;text-transform:uppercase;color:#4a2740;text-shadow:0 0 14px rgba(255,250,240,.9)}
+.theme-twilight-luxe .skip-opening{z-index:6;background:rgba(42,30,43,.62);border-color:rgba(251,248,245,.55);color:#fbf9f7;backdrop-filter:blur(3px)}
 .theme-twilight-luxe .entrance.opening .envelope{animation:none}
-.theme-twilight-luxe .entrance.leaving{opacity:0;transition:opacity .9s ease}
+.theme-twilight-luxe .entrance.leaving{opacity:0;transition:opacity 1.4s ease}
+@keyframes ewTapPulse{0%,100%{transform:scale(1);opacity:.92}50%{transform:scale(1.05);opacity:1}}
+@keyframes ewCardIn{from{opacity:0}to{opacity:1}}

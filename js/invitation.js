@@ -6,13 +6,13 @@
   ['paper', 'ink', 'accent', 'metal'].forEach(key => {
     if (theme[key]) root.style.setProperty(`--${key}`, theme[key]);
   });
-  const asset = name => `./assets/${name.replace(/\.(png|jpe?g)$/, '.webp')}`;
-  root.style.setProperty('--botanical', `url("${asset('botanical.webp')}")`);
-  root.style.setProperty('--timeline-flower', 'url("./assets/timeline-flower.webp")');
   document.body.classList.add(`theme-${data.theme}`, 'locked');
   const escape = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const safeURL = value => { try { const u = new URL(value, location.href); return ['http:', 'https:', 'file:'].includes(u.protocol) ? u.href : ''; } catch { return ''; } };
   const text = escape;
+  const asset = name => `./assets/${name.replace(/\.(png|jpe?g)$/, '.webp')}`;
+  root.style.setProperty('--botanical', `url("${safeURL(asset('botanical.webp'))}")`);
+  root.style.setProperty('--timeline-flower', `url("${safeURL('./assets/timeline-flower.webp')}")`);
   const date = new Date(data.wedding.dateISO);
   const validDate = !Number.isNaN(date.getTime());
   const startDate = new Date(data.wedding.saveTheDateISO || (date.getTime() - 60 * 864e5));
@@ -20,13 +20,36 @@
 
   document.title = `${data.couple.first} & ${data.couple.second} | Wedding Invitation`;
 
+  const firstName = text(data.couple.first.split(' ')[0]);
+  const secondName = text(data.couple.second.split(' ')[0]);
+  const revealDateLabel = validDate
+    ? date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }).toUpperCase()
+    : 'DECEMBER 23, 2026';
+  const sprigSVG = '<svg viewBox="0 0 40 16" aria-hidden="true"><path d="M6 12C14 12 22 9 34 3"></path><path d="M14 11c0-4 3-6 7-6-1 4-3 6-7 6zM23 8c1-3 4-5 7-4-1 3-4 5-7 4z"></path></svg>';
+
   document.querySelector('#app').innerHTML = `
     <canvas id="fx" aria-hidden="true"></canvas>
     <div class="entrance" id="entrance">
-      <img class="envelope" src="${data.media.openingPoster ? text(safeURL(data.media.openingPoster)) : asset('envelope-first.webp')}" alt="" decoding="async">
-      <button class="open-invitation" id="open" aria-label="Open the wedding invitation"><span class="open-caption">${text(data.couple.first.split(' ')[0])} &amp; ${text(data.couple.second.split(' ')[0])}<small>Tap to open</small></span></button>
-      <video class="opening-video" id="opening-video" muted playsinline webkit-playsinline preload="auto" poster="${data.media.openingPoster ? text(safeURL(data.media.openingPoster)) : asset('envelope-first.webp')}"></video>
-      <button class="skip-opening" id="skip" hidden>Skip opening</button>
+      <div class="ew-stage">
+        <img class="envelope" src="${data.media.openingPoster ? text(safeURL(data.media.openingPoster)) : asset('envelope-first.webp')}" alt="" decoding="async">
+        <video class="opening-video" id="opening-video" muted playsinline webkit-playsinline preload="auto" poster="${data.media.openingPoster ? text(safeURL(data.media.openingPoster)) : asset('envelope-first.webp')}"></video>
+        <div class="ew-scrim" aria-hidden="true"></div>
+        <button class="open-invitation" id="open" aria-label="Open the invitation of ${firstName} and ${secondName}">
+          <span class="ew-hint" aria-hidden="true">
+            <span class="ew-hint-names">
+              <span class="abw-ew-names"><span>${firstName}</span><span class="ew-sprig">${sprigSVG}</span><span>${secondName}</span></span>
+            </span>
+            <span class="ew-hint-tap">Tap to open</span>
+          </span>
+        </button>
+        <div class="ew-scene-layer" id="ew-scene" hidden aria-hidden="true">
+          <div class="ew-scene-text">
+            <div><span class="abw-ew-names"><span>${firstName}</span><span class="ew-sprig">${sprigSVG}</span><span>${secondName}</span></span></div>
+            <div class="ew-scene-date">${text(revealDateLabel)}</div>
+          </div>
+        </div>
+        <button class="skip-opening" id="skip" hidden>Skip opening</button>
+      </div>
     </div>
     <main class="invitation" id="invitation" inert>
       <section class="hero" aria-label="Wedding invitation">
@@ -149,6 +172,10 @@
     clearTimeout(openingTimer);
     openingTimer = setTimeout(finishOpening, ms);
   }
+  function showSceneLayer() {
+    if (!opened || $('entrance').classList.contains('leaving') || !$('ew-scene').hidden) return;
+    $('ew-scene').hidden = false;
+  }
   function finishOpening() {
     if ($('entrance').classList.contains('leaving') || $('entrance').hidden) return;
     clearTimeout(openingTimer); clearTimeout(unsealTimer); clearTimeout(cardTimer); clearTimeout(skipTimer);
@@ -162,7 +189,11 @@
     $('music').hidden = !source('music');
     beginObservers();
     $('names').focus({ preventScroll: true });
-    fadeTimer = setTimeout(() => { $('entrance').hidden = true; $('entrance').classList.remove('video-playing'); }, reduced.matches ? 0 : 900);
+    fadeTimer = setTimeout(() => {
+      $('entrance').hidden = true;
+      $('entrance').classList.remove('video-playing');
+      $('ew-scene').hidden = true;
+    }, reduced.matches ? 0 : 1400);
   }
   function openInvitation() {
     if (opened) return; opened = true; videoStarted = false; $('open').disabled = true;
@@ -183,14 +214,17 @@
         p.then(() => {
           videoStarted = true;
           $('entrance').classList.add('video-playing');
-          armStallWatch(7000);
+          cardTimer = setTimeout(showSceneLayer, 4200);
+          armStallWatch(8000);
         }).catch(() => {
           $('entrance').classList.remove('video-playing');
-          armStallWatch(2200);
+          showSceneLayer();
+          armStallWatch(2400);
         });
       }
     } else {
-      armStallWatch(2200);
+      showSceneLayer();
+      armStallWatch(2400);
     }
 
     if (source('music')) {
@@ -204,20 +238,21 @@
     if (!opened || $('entrance').classList.contains('leaving')) return;
     videoStarted = true;
     $('entrance').classList.add('video-playing');
-    armStallWatch(5000);
+    armStallWatch(6000);
   });
   opening.addEventListener('timeupdate', () => {
     if (!opened || $('entrance').classList.contains('leaving')) return;
     if (opening.currentTime > 0.05) {
       videoStarted = true;
       $('entrance').classList.add('video-playing');
-      armStallWatch(5000);
+      if (opening.currentTime >= 4.2) showSceneLayer();
+      armStallWatch(6000);
     }
   });
   opening.addEventListener('ended', finishOpening);
   opening.addEventListener('error', () => {
     $('entrance').classList.remove('video-playing');
-    if (opened && !videoStarted) armStallWatch(2000);
+    if (opened && !videoStarted) { showSceneLayer(); armStallWatch(2200); }
   });
   hero.addEventListener('error', () => { hero.hidden = true; });
   $('reopen').addEventListener('click', () => {
@@ -227,6 +262,7 @@
     opening.pause(); if (opening.readyState >= 1 && opening.currentTime > 0) opening.currentTime = 0;
     hero.pause(); if (hero.readyState >= 1 && hero.currentTime > 0) hero.currentTime = 0;
     $('entrance').hidden = false;
+    $('ew-scene').hidden = true;
     $('entrance').classList.remove('leaving', 'unsealing', 'opening', 'card-rising', 'video-playing');
     $('open').disabled = false; $('skip').hidden = true;
     $('invitation').inert = true; $('media-controls').hidden = true;
